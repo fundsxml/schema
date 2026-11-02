@@ -252,7 +252,7 @@ Each scenario includes:
 
 ## PRIIPs KID
 
-**Machine-readable PRIIPs Key Information Document** — The complete content of a KID according to Regulation (EU) No 1286/2014 and Delegated Regulation (EU) 2017/653, prepared for the submission to the European single access point (ESAP, Implementing Regulation (EU) 2025/1338). Available since 4.2.12 under `RegulatoryReportings/IndirectReporting/PRIIPsKIDs`.
+**Machine-readable PRIIPs Key Information Document** — The complete content of a KID according to Regulation (EU) No 1286/2014 and Delegated Regulation (EU) 2017/653, prepared for the submission to the European single access point (ESAP, Implementing Regulation (EU) 2025/1338). Available since 4.2.12 under `RegulatoryReportings/DirectReporting/PRIIPsKIDs`.
 
 ### Structure
 

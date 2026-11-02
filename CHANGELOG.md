@@ -69,7 +69,7 @@ Solvency II TPT V8 (`FundsXML4_RegulatoryReporting_SolvencyII.xsd`):
 
 Machine-readable PRIIPs key information document (KID) with ESAP metadata (`FundsXML4_RegulatoryReporting_PRIIPsKID.xsd`, new module). One `PRIIPsKID` per fund or group of share classes with the content sections of Delegated Regulation (EU) 2017/653 (general information, product description, risks and return with summary risk indicator and performance scenarios, costs over time and composition of costs, holding period, complaints, other relevant information) and the metadata for the submission to the European single access point (ESAP) according to Implementing Regulation (EU) 2025/1338. All new nodes are optional, so existing documents remain valid.
 
-- `RegulatoryReportings/IndirectReporting/PRIIPsKIDs/PRIIPsKID` – container, placed next to `PRIIPS` and `PRIIPS_V20`; `DocumentID` is unique within `PRIIPsKIDs` (`xs:unique`)
+- `RegulatoryReportings/DirectReporting/PRIIPsKIDs/PRIIPsKID` – container in the direct (B2B) reporting block, placed after `KIIDs`; `DocumentID` is unique within `PRIIPsKIDs` (`xs:unique`)
 - `ControlData/ModuleUsage/Module/Name` – new value `RegulatoryReporting_PRIIPsKID`
 - `FundsXML4_RegulatoryReporting_PRIIPsKID_No.xsd` – stub to exclude the module
 

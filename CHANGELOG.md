@@ -37,6 +37,12 @@ Nominal value per piece for bonds and commercial papers listed in pieces (`Funds
 
 To be delivered if `ListingUnit` is `P` (pieces). `Position/Bond/Nominal` resp. `Position/CommercialPaper/Nominal` then holds the number of pieces, and the total nominal of the position is the number of pieces multiplied by the nominal value per piece. In both types the new element follows `ListingUnit`.
 
+Machine-readable kind of share class fee (`FundsXML4_ShareClassData.xsd`), optional:
+
+- `ShareClass/Fees/Fee/ListedType` – kind of fee from a code list, placed after `Type`: `MANAGEMENT`, `PERFORMANCE`, `ALL_IN`, `ADMINISTRATION`, `CUSTODY`, `DISTRIBUTION`, `SUBSCRIPTION`, `REDEMPTION`, `CONVERSION`, `OTHER`
+
+`Type` stays mandatory free text and keeps the wording of the prospectus. Before, fees could only be compared between suppliers by interpreting that text.
+
 Credit, securitisation and convertible bond characteristics in the asset master and portfolio data. They are regular core elements without TPT codes. Their values are at least as granular as the Solvency II Tripartite Template, so TPT V7 and V8 can be generated from them; the mapping is documented in `docs/REGULATORY_REPORTING.md`. All new elements are optional.
 
 Asset master data (`FundsXML4_AssetMasterData.xsd`):

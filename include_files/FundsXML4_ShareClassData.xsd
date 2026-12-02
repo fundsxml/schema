@@ -2176,18 +2176,188 @@
 		<xs:sequence>
 			<xs:element name="Type" type="Text256Type">
 				<xs:annotation>
-					<xs:documentation xml:lang="en">Kind of fee as free text, e.g. management fee, performance fee, custody fee (the schema has no code list for it)</xs:documentation>
-					<xs:documentation xml:lang="de">Art der Gebühr als Freitext, z. B. Verwaltungsvergütung, Performance Fee, Verwahrstellenvergütung (das Schema hat dafür keine Codeliste)</xs:documentation>
-					<xs:documentation xml:lang="fr">Nature des frais en texte libre, p. ex. frais de gestion, commission de performance, frais de dépositaire (le schéma n'a pas de liste de codes)</xs:documentation>
-					<xs:documentation xml:lang="nl">Soort kosten als vrije tekst, bijv. beheervergoeding, prestatievergoeding, bewaarvergoeding (het schema heeft hiervoor geen codelijst)</xs:documentation>
-					<xs:documentation xml:lang="es">Tipo de comisión en texto libre, p. ej. comisión de gestión, comisión de éxito, comisión de depositaría (el esquema no tiene lista de códigos)</xs:documentation>
-					<xs:documentation xml:lang="it">Tipo di commissione in testo libero, ad es. commissione di gestione, di performance, di banca depositaria (lo schema non ha un elenco di codici)</xs:documentation>
-					<xs:documentation xml:lang="cs">Druh poplatku volným textem, např. poplatek za správu, výkonnostní poplatek, poplatek depozitáři (schéma pro něj nemá číselník)</xs:documentation>
-					<xs:documentation xml:lang="hu">A díj fajtája szabad szövegként, pl. kezelési díj, sikerdíj, letétkezelői díj (a sémában nincs hozzá kódlista)</xs:documentation>
-					<xs:documentation xml:lang="da">Gebyrtype som fritekst, f.eks. forvaltningsgebyr, resultatgebyr, depotgebyr (skemaet har ingen kodeliste til det)</xs:documentation>
-					<xs:documentation xml:lang="pl">Rodzaj opłaty jako tekst dowolny, np. opłata za zarządzanie, opłata za wyniki, opłata depozytariusza (schemat nie ma dla niej listy kodów)</xs:documentation>
-					<xs:documentation xml:lang="sv">Typ av avgift som fritext, t.ex. förvaltningsavgift, prestationsbaserad avgift, förvaringsavgift (schemat har ingen kodlista för den)</xs:documentation>
+					<xs:documentation xml:lang="en">Kind of fee as free text, e.g. management fee, performance fee, custody fee. For a machine-readable kind use ListedType as well</xs:documentation>
+					<xs:documentation xml:lang="de">Art der Gebühr als Freitext, z. B. Verwaltungsvergütung, Performance Fee, Verwahrstellenvergütung. Für eine maschinenlesbare Art zusätzlich ListedType angeben</xs:documentation>
+					<xs:documentation xml:lang="fr">Nature des frais en texte libre, p. ex. frais de gestion, commission de performance, frais de dépositaire. Pour une nature exploitable par machine, indiquer aussi ListedType</xs:documentation>
+					<xs:documentation xml:lang="nl">Soort kosten als vrije tekst, bijv. beheervergoeding, prestatievergoeding, bewaarvergoeding. Voor een machineleesbare soort ook ListedType opgeven</xs:documentation>
+					<xs:documentation xml:lang="es">Tipo de comisión en texto libre, p. ej. comisión de gestión, comisión de éxito, comisión de depositaría. Para un tipo legible por máquina, indicar también ListedType</xs:documentation>
+					<xs:documentation xml:lang="it">Tipo di commissione in testo libero, ad es. commissione di gestione, di performance, di banca depositaria. Per un tipo leggibile da macchina indicare anche ListedType</xs:documentation>
+					<xs:documentation xml:lang="cs">Druh poplatku volným textem, např. poplatek za správu, výkonnostní poplatek, poplatek depozitáři. Pro strojově čitelný druh uveďte také ListedType</xs:documentation>
+					<xs:documentation xml:lang="hu">A díj fajtája szabad szövegként, pl. kezelési díj, sikerdíj, letétkezelői díj. Gépileg olvasható fajtához adja meg a ListedType elemet is</xs:documentation>
+					<xs:documentation xml:lang="da">Gebyrtype som fritekst, f.eks. forvaltningsgebyr, resultatgebyr, depotgebyr. Angiv også ListedType for en maskinlæsbar type</xs:documentation>
+					<xs:documentation xml:lang="pl">Rodzaj opłaty jako tekst dowolny, np. opłata za zarządzanie, opłata za wyniki, opłata depozytariusza. Dla rodzaju czytelnego maszynowo podaj także ListedType</xs:documentation>
+					<xs:documentation xml:lang="sv">Typ av avgift som fritext, t.ex. förvaltningsavgift, prestationsbaserad avgift, förvaringsavgift. Ange även ListedType för en maskinläsbar typ</xs:documentation>
 				</xs:annotation>
+			</xs:element>
+			<xs:element name="ListedType" minOccurs="0">
+				<xs:annotation>
+					<xs:appinfo source="@since 4.2.12"/>
+					<xs:documentation xml:lang="en">Kind of fee from a code list. Type keeps the wording used in the prospectus; OTHER when no code fits</xs:documentation>
+					<xs:documentation xml:lang="de">Art der Gebühr aus einer Codeliste. Type enthält weiterhin die Bezeichnung laut Prospekt; OTHER, wenn kein Code passt</xs:documentation>
+					<xs:documentation xml:lang="fr">Nature des frais selon une liste de codes. Type conserve le libellé du prospectus ; OTHER si aucun code ne convient</xs:documentation>
+					<xs:documentation xml:lang="nl">Soort kosten uit een codelijst. Type bevat de benaming uit het prospectus; OTHER als geen code past</xs:documentation>
+					<xs:documentation xml:lang="es">Tipo de comisión según una lista de códigos. Type mantiene la denominación del folleto; OTHER si ningún código encaja</xs:documentation>
+					<xs:documentation xml:lang="it">Tipo di commissione da un elenco di codici. Type mantiene la denominazione del prospetto; OTHER se nessun codice è adatto</xs:documentation>
+					<xs:documentation xml:lang="cs">Druh poplatku z číselníku. Type nadále obsahuje název podle prospektu; OTHER, pokud žádný kód neodpovídá</xs:documentation>
+					<xs:documentation xml:lang="hu">A díj fajtája kódlistából. A Type a tájékoztató szerinti megnevezést tartalmazza; OTHER, ha egyik kód sem illik</xs:documentation>
+					<xs:documentation xml:lang="da">Gebyrtype fra en kodeliste. Type indeholder fortsat betegnelsen fra prospektet; OTHER, hvis ingen kode passer</xs:documentation>
+					<xs:documentation xml:lang="pl">Rodzaj opłaty z listy kodów. Type nadal zawiera nazwę z prospektu; OTHER, gdy żaden kod nie pasuje</xs:documentation>
+					<xs:documentation xml:lang="sv">Typ av avgift från en kodlista. Type innehåller fortfarande benämningen i prospektet; OTHER om ingen kod passar</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="MANAGEMENT">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Management fee of the management company or portfolio manager</xs:documentation>
+								<xs:documentation xml:lang="de">Verwaltungsvergütung der Verwaltungsgesellschaft oder des Portfoliomanagers</xs:documentation>
+								<xs:documentation xml:lang="fr">Frais de gestion de la société de gestion ou du gérant</xs:documentation>
+								<xs:documentation xml:lang="nl">Beheervergoeding van de beheermaatschappij of portefeuillebeheerder</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de gestión de la sociedad gestora o del gestor de cartera</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di gestione della società di gestione o del gestore</xs:documentation>
+								<xs:documentation xml:lang="cs">Poplatek za správu investiční společnosti nebo portfolio manažera</xs:documentation>
+								<xs:documentation xml:lang="hu">Az alapkezelő vagy portfóliókezelő kezelési díja</xs:documentation>
+								<xs:documentation xml:lang="da">Forvaltningsgebyr til forvaltningsselskabet eller porteføljeforvalteren</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata za zarządzanie dla towarzystwa lub zarządzającego portfelem</xs:documentation>
+								<xs:documentation xml:lang="sv">Förvaltningsavgift till förvaltningsbolaget eller portföljförvaltaren</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="PERFORMANCE">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Performance fee</xs:documentation>
+								<xs:documentation xml:lang="de">Erfolgsabhängige Vergütung (Performance Fee)</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission de performance</xs:documentation>
+								<xs:documentation xml:lang="nl">Prestatievergoeding</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de éxito</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di performance</xs:documentation>
+								<xs:documentation xml:lang="cs">Výkonnostní poplatek</xs:documentation>
+								<xs:documentation xml:lang="hu">Sikerdíj</xs:documentation>
+								<xs:documentation xml:lang="da">Resultatafhængigt gebyr</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata za wyniki</xs:documentation>
+								<xs:documentation xml:lang="sv">Prestationsbaserad avgift</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="ALL_IN">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">All-in (flat) fee covering management and other services</xs:documentation>
+								<xs:documentation xml:lang="de">Pauschalvergütung (All-in-Fee) für Verwaltung und weitere Leistungen</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission forfaitaire (all-in) couvrant la gestion et d'autres services</xs:documentation>
+								<xs:documentation xml:lang="nl">All-in-vergoeding voor beheer en andere diensten</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión global (all-in) que cubre la gestión y otros servicios</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione forfettaria (all-in) per la gestione e altri servizi</xs:documentation>
+								<xs:documentation xml:lang="cs">Paušální poplatek (all-in) za správu a další služby</xs:documentation>
+								<xs:documentation xml:lang="hu">Átalánydíj (all-in) a kezelésre és egyéb szolgáltatásokra</xs:documentation>
+								<xs:documentation xml:lang="da">All-in-gebyr for forvaltning og andre ydelser</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata ryczałtowa (all-in) za zarządzanie i inne usługi</xs:documentation>
+								<xs:documentation xml:lang="sv">Allt-i-ett-avgift för förvaltning och andra tjänster</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="ADMINISTRATION">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Administration fee (fund administration, central administration, transfer agent)</xs:documentation>
+								<xs:documentation xml:lang="de">Administrationsvergütung (Fondsbuchhaltung, Zentralverwaltung, Register- und Transferstelle)</xs:documentation>
+								<xs:documentation xml:lang="fr">Frais d'administration (administration du fonds, administration centrale, agent de transfert)</xs:documentation>
+								<xs:documentation xml:lang="nl">Administratievergoeding (fondsadministratie, centrale administratie, transferagent)</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de administración (administración del fondo, administración central, agente de transferencias)</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di amministrazione (amministrazione del fondo, amministrazione centrale, agente di trasferimento)</xs:documentation>
+								<xs:documentation xml:lang="cs">Administrativní poplatek (administrace fondu, centrální správa, převodní agent)</xs:documentation>
+								<xs:documentation xml:lang="hu">Adminisztrációs díj (alapadminisztráció, központi adminisztráció, transzferügynök)</xs:documentation>
+								<xs:documentation xml:lang="da">Administrationsgebyr (fondsadministration, central administration, transferagent)</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata administracyjna (administracja funduszu, administracja centralna, agent transferowy)</xs:documentation>
+								<xs:documentation xml:lang="sv">Administrationsavgift (fondadministration, central administration, transferagent)</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="CUSTODY">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Depositary or custody fee</xs:documentation>
+								<xs:documentation xml:lang="de">Verwahrstellenvergütung oder Depotgebühr</xs:documentation>
+								<xs:documentation xml:lang="fr">Frais de dépositaire ou de conservation</xs:documentation>
+								<xs:documentation xml:lang="nl">Bewaar- of depositarisvergoeding</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de depositaría o custodia</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di banca depositaria o di custodia</xs:documentation>
+								<xs:documentation xml:lang="cs">Poplatek depozitáři nebo za úschovu</xs:documentation>
+								<xs:documentation xml:lang="hu">Letétkezelői díj</xs:documentation>
+								<xs:documentation xml:lang="da">Depositar- eller depotgebyr</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata depozytariusza lub za przechowywanie</xs:documentation>
+								<xs:documentation xml:lang="sv">Förvaringsinstituts- eller depåavgift</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="DISTRIBUTION">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Distribution or servicing fee paid to distributors</xs:documentation>
+								<xs:documentation xml:lang="de">Vertriebsvergütung oder Bestandsprovision an Vertriebspartner</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission de distribution versée aux distributeurs</xs:documentation>
+								<xs:documentation xml:lang="nl">Distributievergoeding aan distributeurs</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de distribución pagada a los distribuidores</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di distribuzione pagata ai distributori</xs:documentation>
+								<xs:documentation xml:lang="cs">Distribuční poplatek placený distributorům</xs:documentation>
+								<xs:documentation xml:lang="hu">Forgalmazóknak fizetett forgalmazási díj</xs:documentation>
+								<xs:documentation xml:lang="da">Distributionsgebyr til distributører</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata dystrybucyjna dla dystrybutorów</xs:documentation>
+								<xs:documentation xml:lang="sv">Distributionsavgift till distributörer</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="SUBSCRIPTION">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Subscription fee (front-end load) charged on purchase</xs:documentation>
+								<xs:documentation xml:lang="de">Ausgabeaufschlag beim Kauf</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission de souscription perçue à l'achat</xs:documentation>
+								<xs:documentation xml:lang="nl">Instapvergoeding bij aankoop</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de suscripción cobrada en la compra</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di sottoscrizione applicata all'acquisto</xs:documentation>
+								<xs:documentation xml:lang="cs">Vstupní poplatek při nákupu</xs:documentation>
+								<xs:documentation xml:lang="hu">Vételi jutalék (belépési díj)</xs:documentation>
+								<xs:documentation xml:lang="da">Emissionstillæg ved køb</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata za nabycie (manipulacyjna) przy zakupie</xs:documentation>
+								<xs:documentation xml:lang="sv">Teckningsavgift vid köp</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="REDEMPTION">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Redemption fee (back-end load) charged on sale</xs:documentation>
+								<xs:documentation xml:lang="de">Rücknahmeabschlag beim Verkauf</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission de rachat perçue à la vente</xs:documentation>
+								<xs:documentation xml:lang="nl">Uitstapvergoeding bij verkoop</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de reembolso cobrada en la venta</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di rimborso applicata alla vendita</xs:documentation>
+								<xs:documentation xml:lang="cs">Výstupní poplatek při prodeji</xs:documentation>
+								<xs:documentation xml:lang="hu">Visszaváltási jutalék (kilépési díj)</xs:documentation>
+								<xs:documentation xml:lang="da">Indløsningsfradrag ved salg</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata za odkupienie przy sprzedaży</xs:documentation>
+								<xs:documentation xml:lang="sv">Inlösenavgift vid försäljning</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="CONVERSION">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Conversion (switch) fee for exchanging into another share class or fund</xs:documentation>
+								<xs:documentation xml:lang="de">Umtauschgebühr beim Wechsel in eine andere Anteilsklasse oder einen anderen Fonds</xs:documentation>
+								<xs:documentation xml:lang="fr">Commission de conversion pour un échange vers une autre catégorie de parts ou un autre fonds</xs:documentation>
+								<xs:documentation xml:lang="nl">Omzettingsvergoeding bij overstap naar een andere aandelenklasse of een ander fonds</xs:documentation>
+								<xs:documentation xml:lang="es">Comisión de canje por el cambio a otra clase o a otro fondo</xs:documentation>
+								<xs:documentation xml:lang="it">Commissione di conversione per il passaggio a un'altra classe o a un altro fondo</xs:documentation>
+								<xs:documentation xml:lang="cs">Poplatek za přestup do jiné třídy nebo jiného fondu</xs:documentation>
+								<xs:documentation xml:lang="hu">Átváltási díj másik sorozatba vagy alapba való váltáskor</xs:documentation>
+								<xs:documentation xml:lang="da">Ombytningsgebyr ved skift til en anden andelsklasse eller fond</xs:documentation>
+								<xs:documentation xml:lang="pl">Opłata za konwersję na inną klasę lub inny fundusz</xs:documentation>
+								<xs:documentation xml:lang="sv">Bytesavgift vid byte till en annan andelsklass eller fond</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+						<xs:enumeration value="OTHER">
+							<xs:annotation>
+								<xs:documentation xml:lang="en">Other fee; Type describes it</xs:documentation>
+								<xs:documentation xml:lang="de">Sonstige Gebühr; Type beschreibt sie</xs:documentation>
+								<xs:documentation xml:lang="fr">Autres frais ; Type les décrit</xs:documentation>
+								<xs:documentation xml:lang="nl">Overige kosten; Type beschrijft ze</xs:documentation>
+								<xs:documentation xml:lang="es">Otra comisión; Type la describe</xs:documentation>
+								<xs:documentation xml:lang="it">Altra commissione; Type la descrive</xs:documentation>
+								<xs:documentation xml:lang="cs">Jiný poplatek; popisuje jej Type</xs:documentation>
+								<xs:documentation xml:lang="hu">Egyéb díj; a Type írja le</xs:documentation>
+								<xs:documentation xml:lang="da">Andet gebyr; Type beskriver det</xs:documentation>
+								<xs:documentation xml:lang="pl">Inna opłata; opisuje ją Type</xs:documentation>
+								<xs:documentation xml:lang="sv">Annan avgift; Type beskriver den</xs:documentation>
+							</xs:annotation>
+						</xs:enumeration>
+					</xs:restriction>
+				</xs:simpleType>
 			</xs:element>
 			<xs:element name="PayReceive">
 				<xs:annotation>

@@ -147,6 +147,7 @@ EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
   - `AssetTypeType`: `SC` is the share class (formerly fund), not "Structured Credit"
   - Spanish text in the English and German documentation replaced for `AssetDetails/Loan`, `AssetDetails/Right`, `Ratings/Rating`, `RealEstateCompany`, `Yields`, and in `Bond` and `CommercialPaper` for `Coupon/Type`, `Coupon/PaymentFrequency`, `Coupon/BaseIndex` and (Bond) `Redemption/Frequency`
   - `Bond/Tranche` described as the number of the issue tranche; Dutch text of `Tranche` and `Securitized` was Spanish
+  - Core elements without language-tagged documentation now carry all eleven languages: 63 texts in `PortfolioData` (position details such as `Position/Account`, `Position/Swap`, `PositionsDecomposed/LookThroughLevels`, `RiskCode/ListedCode`, `BreakDowns`) and `AssetMasterData` (`Repo`), which had an English text without `xml:lang` only. `Account/AccountType`, `ControlData/RelatedDocumentIDs/RelatedDocumentID` and the root `ds:Signature` had no documentation and are now documented. German texts written by hand, the other languages are machine translations that have not been reviewed by native speakers
 
 - Documentation of `ConvertibleBond/ConversionPrice` and `ConversionRatio` made precise in English and German (price per share resp. number of shares per bond); the English text of `ConvertibleBond/ContractSize` was German. No structural change
 

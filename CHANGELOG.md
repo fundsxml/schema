@@ -147,6 +147,13 @@ EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
   - `AssetDetails/Commodity/StockMarket` (`FundsXML4_AssetMasterData.xsd`): type changed from `xs:string` to `MICCodeType`, like `StockMarket` of the other asset types
   - `StockExchanges/Exchange` of fund and subfund (`FundsXML4_FundStaticData.xsd`) and `ShareClass/MarketPlaces/MarketPlace/MarketIdentifierCode` (`FundsXML4_ShareClassData.xsd`): the anonymous four-character string type is replaced by `MICCodeType`
 
+- Duplicated anonymous types replaced by named types in `FundsXML4_Core.xsd` (`@since 4.2.12`), so that a new value is added in one place. The allowed values and the structure are unchanged; length facets that every value already met were dropped:
+  - `FundsXML4_FundStaticData.xsd`, fund and subfund: `OpenClosedEnded` → `OpenClosedEndedType`, `ClosedType` → `FundClosedType`, `ManagementType` → `FundManagementType`, `SalesCategory` → `SalesCategoryType`
+  - `FundsXML4_ShareClassData.xsd`: `ActionCode` of `Price`, `Distribution`, `Flow` and `PerformanceFigures` → `ActionCodeType`
+  - `FundsXML4_AssetMasterData.xsd`: `Listing` → `ListingCodeType` (bond, commercial paper, equity, REIT, share class, warrant) and `ListingCodeWithOTCType` (option, future, commodity: additionally `O`); in option, future, warrant and convertible bond `CallPutIndicator` → `CallPutIndicatorType`, `ExecutionStyle` → `ExecutionStyleType`, `ExecutionType` → `ExecutionPartyType`, `FixingType` → `FixingMethodType`, `QuoteType` → `QuoteUnitType`, `MarginMethod` → `MarginMethodType`, `InitialMarginMethod` → `InitialMarginMethodType`, `Quotation` → `DerivativeQuotationType`
+  - Not merged: `ListedRole` of fund and subfund companies, whose value lists differ, and `Tick`, whose `TickSize` and `TickValue` are optional in one asset type and mandatory in the others
+  - Code generated from the schema (e.g. JAXB) gets named classes for these types instead of nested ones
+
 - Documentation only, no structural change:
   - EET fields 80020 to 80050 (four template versions) and 20170: the English documentation contained Spanish text; English wording restored, and the Spanish text of 20170 moved to its own slot
   - `AssetMasterData`: the French, Dutch, Czech, Hungarian, Danish, Polish and Swedish documentation of `AssetDetails/Loan`, `AssetDetails/Right`, `Ratings/Rating`, `RealEstateCompany`, `Yields`, `Coupon/Type`, `Coupon/PaymentFrequency`, `Coupon/BaseIndex`, `Redemption/Frequency`, `ConvertibleBond/ConversionRatio` and `ConvertibleBond/ContractSize` repeated the Spanish or a placeholder text and is now translated; a few Spanish and Italian texts of these elements were corrected as well

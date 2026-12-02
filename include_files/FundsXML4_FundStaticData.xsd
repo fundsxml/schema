@@ -757,7 +757,7 @@
                <xs:documentation xml:lang="sv">Sista dagen i räkenskapsåret (dag/månad)</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element minOccurs="0" name="OpenClosedEnded">
+         <xs:element minOccurs="0" name="OpenClosedEnded" type="OpenClosedEndedType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Defines whether shares can be bought or not: OPEN or CLOSED</xs:documentation>
                <xs:documentation xml:lang="de">Definiert, ob Anteile gekauft werden können: OPEN oder CLOSED</xs:documentation>
@@ -772,14 +772,8 @@
                <xs:documentation xml:lang="pl">Definiuje, czy jednostki uczestnictwa mogą być nabywane, czy nie: OPEN lub CLOSED</xs:documentation>
                <xs:documentation xml:lang="sv">Definierar om andelar kan köpas eller inte: OPEN eller CLOSED</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:enumeration value="OPEN"/>
-                  <xs:enumeration value="CLOSED"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
-         <xs:element minOccurs="0" name="ClosedType">
+         <xs:element minOccurs="0" name="ClosedType" type="FundClosedType">
             <xs:annotation>
                <xs:documentation xml:lang="en">HARD: Nobody can buy new shares. SOFT: Only existing investors can buy new shares</xs:documentation>
                <xs:documentation xml:lang="de">HARD: Niemand kann neue Anteile kaufen. SOFT: Nur bestehende Anleger können neue Anteile kaufen</xs:documentation>
@@ -794,12 +788,6 @@
                <xs:documentation xml:lang="pl">HARD: Nikt nie może nabywać nowych jednostek. SOFT: Tylko dotychczasowi inwestorzy mogą nabywać nowe jednostki</xs:documentation>
                <xs:documentation xml:lang="sv">HARD: Ingen kan köpa nya andelar. SOFT: Endast befintliga investerare kan köpa nya andelar</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:enumeration value="HARD"/>
-                  <xs:enumeration value="SOFT"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
          <xs:element minOccurs="0" name="MaturityDate" type="xs:date">
             <xs:annotation>
@@ -1650,7 +1638,7 @@
                <xs:documentation xml:lang="sv">Anger om fonden följer kriterier för socialt ansvarsfulla investeringar</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element minOccurs="0" name="ManagementType">
+         <xs:element minOccurs="0" name="ManagementType" type="FundManagementType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Management type: ACTIVE or PASSIVE</xs:documentation>
                <xs:documentation xml:lang="de">Managementtyp: ACTIVE oder PASSIVE</xs:documentation>
@@ -1665,12 +1653,6 @@
                <xs:documentation xml:lang="pl">Rodzaj zarządzania: ACTIVE lub PASSIVE</xs:documentation>
                <xs:documentation xml:lang="sv">Förvaltningstyp: ACTIVE eller PASSIVE</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:enumeration value="ACTIVE"/>
-                  <xs:enumeration value="PASSIVE"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
          <xs:element minOccurs="0" name="PricePublishedFlag" type="xs:boolean">
             <xs:annotation>
@@ -1688,7 +1670,7 @@
                <xs:documentation xml:lang="sv">Anger huruvida priser publiceras</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element minOccurs="0" name="SalesCategory">
+         <xs:element minOccurs="0" name="SalesCategory" type="SalesCategoryType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Sales category: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
                <xs:documentation xml:lang="de">Vertriebskategorie: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
@@ -1703,14 +1685,6 @@
                <xs:documentation xml:lang="pl">Kategoria sprzedaży: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
                <xs:documentation xml:lang="sv">Försäljningskategori: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:enumeration value="PUBLIC"/>
-                  <xs:enumeration value="RETAIL"/>
-                  <xs:enumeration value="RETAIL-HNW"/>
-                  <xs:enumeration value="SPECIAL"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
          <xs:element minOccurs="0" name="InvestmentHorizon">
             <xs:annotation>
@@ -2214,7 +2188,7 @@
                <xs:documentation xml:lang="sv">Anger om delfonden följer kriterier för socialt ansvarsfulla investeringar</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element minOccurs="0" name="ManagementType">
+         <xs:element minOccurs="0" name="ManagementType" type="FundManagementType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Management type: ACTIVE or PASSIVE</xs:documentation>
                <xs:documentation xml:lang="de">Managementtyp: ACTIVE oder PASSIVE</xs:documentation>
@@ -2229,14 +2203,6 @@
                <xs:documentation xml:lang="pl">Rodzaj zarządzania: ACTIVE lub PASSIVE</xs:documentation>
                <xs:documentation xml:lang="sv">Förvaltningstyp: ACTIVE eller PASSIVE</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:minLength value="6"/>
-                  <xs:maxLength value="7"/>
-                  <xs:enumeration value="ACTIVE"/>
-                  <xs:enumeration value="PASSIVE"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
          <xs:element minOccurs="0" name="PricePublishedFlag" type="xs:boolean">
             <xs:annotation>
@@ -2254,7 +2220,7 @@
                <xs:documentation xml:lang="sv">Anger huruvida priser publiceras</xs:documentation>
             </xs:annotation>
          </xs:element>
-         <xs:element minOccurs="0" name="OpenClosedEnded">
+         <xs:element minOccurs="0" name="OpenClosedEnded" type="OpenClosedEndedType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Defines whether shares can be bought: OPEN or CLOSED</xs:documentation>
                <xs:documentation xml:lang="de">Definiert, ob Anteile gekauft werden können: OPEN oder CLOSED</xs:documentation>
@@ -2269,16 +2235,8 @@
                <xs:documentation xml:lang="pl">Definiuje, czy jednostki uczestnictwa mogą być nabywane: OPEN lub CLOSED</xs:documentation>
                <xs:documentation xml:lang="sv">Definierar om andelar kan köpas: OPEN eller CLOSED</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:minLength value="4"/>
-                  <xs:maxLength value="6"/>
-                  <xs:enumeration value="OPEN"/>
-                  <xs:enumeration value="CLOSED"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
-         <xs:element minOccurs="0" name="ClosedType">
+         <xs:element minOccurs="0" name="ClosedType" type="FundClosedType">
             <xs:annotation>
                <xs:documentation xml:lang="en">HARD: Nobody can buy new shares. SOFT: Only existing investors can buy new shares</xs:documentation>
                <xs:documentation xml:lang="de">HARD: Niemand kann neue Anteile kaufen. SOFT: Nur bestehende Anleger können neue Anteile kaufen</xs:documentation>
@@ -2293,15 +2251,8 @@
                <xs:documentation xml:lang="pl">HARD: Nikt nie może nabywać nowych jednostek. SOFT: Tylko dotychczasowi inwestorzy mogą nabywać nowe jednostki</xs:documentation>
                <xs:documentation xml:lang="sv">HARD: Ingen kan köpa nya andelar. SOFT: Endast befintliga investerare kan köpa nya andelar</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:length value="4"/>
-                  <xs:enumeration value="HARD"/>
-                  <xs:enumeration value="SOFT"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
-         <xs:element minOccurs="0" name="SalesCategory">
+         <xs:element minOccurs="0" name="SalesCategory" type="SalesCategoryType">
             <xs:annotation>
                <xs:documentation xml:lang="en">Sales category: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
                <xs:documentation xml:lang="de">Vertriebskategorie: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
@@ -2316,16 +2267,6 @@
                <xs:documentation xml:lang="pl">Kategoria sprzedaży: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
                <xs:documentation xml:lang="sv">Försäljningskategori: PUBLIC, RETAIL, RETAIL-HNW, SPECIAL</xs:documentation>
             </xs:annotation>
-            <xs:simpleType>
-               <xs:restriction base="xs:string">
-                  <xs:minLength value="6"/>
-                  <xs:maxLength value="11"/>
-                  <xs:enumeration value="PUBLIC"/>
-                  <xs:enumeration value="RETAIL"/>
-                  <xs:enumeration value="RETAIL-HNW"/>
-                  <xs:enumeration value="SPECIAL"/>
-               </xs:restriction>
-            </xs:simpleType>
          </xs:element>
          <xs:element minOccurs="0" name="InvestmentHorizon">
             <xs:annotation>

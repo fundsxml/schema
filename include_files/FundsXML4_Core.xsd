@@ -2748,6 +2748,394 @@ Partiell säkring: Öppen position som eliminerar mindre än 90 % men mer än 0 
 			<xs:pattern value="[A-Z0-9]{4}"/>
 		</xs:restriction>
 	</xs:simpleType>
+	<xs:simpleType name="ActionCodeType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Operational code of a record: C = create, M = modify, D = delete</xs:documentation>
+			<xs:documentation xml:lang="de">Operativer Code eines Datensatzes: C = anlegen, M = ändern, D = löschen</xs:documentation>
+			<xs:documentation xml:lang="fr">Code opérationnel d'un enregistrement : C = créer, M = modifier, D = supprimer</xs:documentation>
+			<xs:documentation xml:lang="nl">Operationele code van een record: C = aanmaken, M = wijzigen, D = verwijderen</xs:documentation>
+			<xs:documentation xml:lang="es">Código operativo de un registro: C = crear, M = modificar, D = eliminar</xs:documentation>
+			<xs:documentation xml:lang="it">Codice operativo di un record: C = creare, M = modificare, D = eliminare</xs:documentation>
+			<xs:documentation xml:lang="cs">Provozní kód záznamu: C = vytvořit, M = změnit, D = smazat</xs:documentation>
+			<xs:documentation xml:lang="hu">Rekord műveleti kódja: C = létrehozás, M = módosítás, D = törlés</xs:documentation>
+			<xs:documentation xml:lang="da">Operationel kode for en post: C = opret, M = ændr, D = slet</xs:documentation>
+			<xs:documentation xml:lang="pl">Kod operacyjny rekordu: C = utwórz, M = zmień, D = usuń</xs:documentation>
+			<xs:documentation xml:lang="sv">Operativ kod för en post: C = skapa, M = ändra, D = radera</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="C"/>
+			<xs:enumeration value="D"/>
+			<xs:enumeration value="M"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CallPutIndicatorType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Right of the option or warrant: CALL (to buy) or PUT (to sell)</xs:documentation>
+			<xs:documentation xml:lang="de">Recht der Option oder des Optionsscheins: CALL (Kauf) oder PUT (Verkauf)</xs:documentation>
+			<xs:documentation xml:lang="fr">Droit de l'option ou du warrant : CALL (achat) ou PUT (vente)</xs:documentation>
+			<xs:documentation xml:lang="nl">Recht van de optie of warrant: CALL (koop) of PUT (verkoop)</xs:documentation>
+			<xs:documentation xml:lang="es">Derecho de la opción o warrant: CALL (compra) o PUT (venta)</xs:documentation>
+			<xs:documentation xml:lang="it">Diritto dell'opzione o del warrant: CALL (acquisto) o PUT (vendita)</xs:documentation>
+			<xs:documentation xml:lang="cs">Právo opce nebo warrantu: CALL (koupě) nebo PUT (prodej)</xs:documentation>
+			<xs:documentation xml:lang="hu">Az opció vagy warrant joga: CALL (vétel) vagy PUT (eladás)</xs:documentation>
+			<xs:documentation xml:lang="da">Optionens eller warrantens ret: CALL (køb) eller PUT (salg)</xs:documentation>
+			<xs:documentation xml:lang="pl">Prawo opcji lub warrantu: CALL (kupno) lub PUT (sprzedaż)</xs:documentation>
+			<xs:documentation xml:lang="sv">Optionens eller warrantens rätt: CALL (köp) eller PUT (försäljning)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CALL"/>
+			<xs:enumeration value="PUT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="DerivativeQuotationType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Quotation of an option, future or warrant: kind of quotation and its value in percent or as an amount</xs:documentation>
+			<xs:documentation xml:lang="de">Notierung einer Option, eines Futures oder Optionsscheins: Art der Notierung und ihr Wert in Prozent oder als Betrag</xs:documentation>
+			<xs:documentation xml:lang="fr">Cotation d'une option, d'un contrat à terme ou d'un warrant : type de cotation et sa valeur en pourcentage ou en montant</xs:documentation>
+			<xs:documentation xml:lang="nl">Notering van een optie, future of warrant: soort notering en de waarde in procent of als bedrag</xs:documentation>
+			<xs:documentation xml:lang="es">Cotización de una opción, futuro o warrant: tipo de cotización y su valor en porcentaje o como importe</xs:documentation>
+			<xs:documentation xml:lang="it">Quotazione di un'opzione, future o warrant: tipo di quotazione e valore in percentuale o come importo</xs:documentation>
+			<xs:documentation xml:lang="cs">Kotace opce, futures nebo warrantu: druh kotace a její hodnota v procentech nebo jako částka</xs:documentation>
+			<xs:documentation xml:lang="hu">Opció, határidős ügylet vagy warrant jegyzése: a jegyzés fajtája és értéke százalékban vagy összegként</xs:documentation>
+			<xs:documentation xml:lang="da">Notering af en option, future eller warrant: noteringsform og værdien i procent eller som beløb</xs:documentation>
+			<xs:documentation xml:lang="pl">Notowanie opcji, kontraktu terminowego lub warrantu: rodzaj notowania i jego wartość w procentach lub jako kwota</xs:documentation>
+			<xs:documentation xml:lang="sv">Notering av en option, termin eller warrant: typ av notering och värdet i procent eller som belopp</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="QuotationType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">How the instrument is quoted: as a price, a yield or otherwise</xs:documentation>
+					<xs:documentation xml:lang="de">Wie das Instrument notiert: als Preis, als Rendite oder anders</xs:documentation>
+					<xs:documentation xml:lang="fr">Mode de cotation de l'instrument : prix, rendement ou autre</xs:documentation>
+					<xs:documentation xml:lang="nl">Hoe het instrument genoteerd wordt: als prijs, als rendement of anders</xs:documentation>
+					<xs:documentation xml:lang="es">Cómo cotiza el instrumento: como precio, como rendimiento u otro</xs:documentation>
+					<xs:documentation xml:lang="it">Come è quotato lo strumento: come prezzo, come rendimento o altro</xs:documentation>
+					<xs:documentation xml:lang="cs">Jak se nástroj kotuje: cenou, výnosem nebo jinak</xs:documentation>
+					<xs:documentation xml:lang="hu">Az instrumentum jegyzési módja: árként, hozamként vagy másként</xs:documentation>
+					<xs:documentation xml:lang="da">Hvordan instrumentet noteres: som pris, som afkast eller på anden måde</xs:documentation>
+					<xs:documentation xml:lang="pl">Sposób notowania instrumentu: jako cena, rentowność lub inaczej</xs:documentation>
+					<xs:documentation xml:lang="sv">Hur instrumentet noteras: som pris, som avkastning eller på annat sätt</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="Price"/>
+						<xs:enumeration value="Yield"/>
+						<xs:enumeration value="Other"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="QuotationPercent" type="xs:float" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation xml:lang="en">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="de">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="fr">Quotation dans percent</xs:documentation>
+						<xs:documentation xml:lang="nl">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="es">Quotation y percent</xs:documentation>
+						<xs:documentation xml:lang="it">Citazione in percentuale</xs:documentation>
+						<xs:documentation xml:lang="cs">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="hu">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="da">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="pl">Quotation in percent</xs:documentation>
+						<xs:documentation xml:lang="sv">Quotation in percent</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="QuotationAmount" type="AmountType" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation xml:lang="en">Amount of Quotation</xs:documentation>
+						<xs:documentation xml:lang="de">Betrag von Quotation</xs:documentation>
+						<xs:documentation xml:lang="fr">Montant de Quotation</xs:documentation>
+						<xs:documentation xml:lang="nl">Bedrag van Quotation</xs:documentation>
+						<xs:documentation xml:lang="es">Importe el Quotation</xs:documentation>
+						<xs:documentation xml:lang="it">Importo della quotazione</xs:documentation>
+						<xs:documentation xml:lang="cs">Částka kotace</xs:documentation>
+						<xs:documentation xml:lang="hu">A jegyzés összege</xs:documentation>
+						<xs:documentation xml:lang="da">Beløb for notering</xs:documentation>
+						<xs:documentation xml:lang="pl">Kwota notowania (Quotation)</xs:documentation>
+						<xs:documentation xml:lang="sv">Noteringsbelopp</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="ExecutionPartyType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Who may exercise: Issuer, Bearer (holder) or Both</xs:documentation>
+			<xs:documentation xml:lang="de">Wer ausüben darf: Issuer (Emittent), Bearer (Inhaber) oder Both (beide)</xs:documentation>
+			<xs:documentation xml:lang="fr">Qui peut exercer : Issuer (émetteur), Bearer (porteur) ou Both (les deux)</xs:documentation>
+			<xs:documentation xml:lang="nl">Wie mag uitoefenen: Issuer (uitgevende instelling), Bearer (houder) of Both (beide)</xs:documentation>
+			<xs:documentation xml:lang="es">Quién puede ejercer: Issuer (emisor), Bearer (tenedor) o Both (ambos)</xs:documentation>
+			<xs:documentation xml:lang="it">Chi può esercitare: Issuer (emittente), Bearer (detentore) o Both (entrambi)</xs:documentation>
+			<xs:documentation xml:lang="cs">Kdo smí uplatnit: Issuer (emitent), Bearer (držitel) nebo Both (oba)</xs:documentation>
+			<xs:documentation xml:lang="hu">Ki gyakorolhatja: Issuer (kibocsátó), Bearer (tulajdonos) vagy Both (mindkettő)</xs:documentation>
+			<xs:documentation xml:lang="da">Hvem må udnytte: Issuer (udsteder), Bearer (ihændehaver) eller Both (begge)</xs:documentation>
+			<xs:documentation xml:lang="pl">Kto może wykonać: Issuer (emitent), Bearer (posiadacz) lub Both (obaj)</xs:documentation>
+			<xs:documentation xml:lang="sv">Vem som får utnyttja: Issuer (emittent), Bearer (innehavare) eller Both (båda)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Issuer"/>
+			<xs:enumeration value="Bearer"/>
+			<xs:enumeration value="Both"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ExecutionStyleType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Exercise style: Europe (at expiry), American (at any time until expiry), Asian (average price), Bermuda (on set dates) or Other</xs:documentation>
+			<xs:documentation xml:lang="de">Ausübungsart: Europe (europäisch, bei Fälligkeit), American (amerikanisch, jederzeit bis Fälligkeit), Asian (Durchschnittspreis), Bermuda (an festgelegten Terminen) oder Other</xs:documentation>
+			<xs:documentation xml:lang="fr">Style d'exercice : Europe (à l'échéance), American (à tout moment jusqu'à l'échéance), Asian (prix moyen), Bermuda (à des dates fixées) ou Other</xs:documentation>
+			<xs:documentation xml:lang="nl">Uitoefeningsstijl: Europe (op de vervaldag), American (op elk moment tot de vervaldag), Asian (gemiddelde prijs), Bermuda (op vaste data) of Other</xs:documentation>
+			<xs:documentation xml:lang="es">Estilo de ejercicio: Europe (al vencimiento), American (en cualquier momento hasta el vencimiento), Asian (precio medio), Bermuda (en fechas fijadas) u Other</xs:documentation>
+			<xs:documentation xml:lang="it">Stile di esercizio: Europe (alla scadenza), American (in qualsiasi momento fino alla scadenza), Asian (prezzo medio), Bermuda (in date prestabilite) o Other</xs:documentation>
+			<xs:documentation xml:lang="cs">Styl uplatnění: Europe (při splatnosti), American (kdykoli do splatnosti), Asian (průměrná cena), Bermuda (ve stanovených termínech) nebo Other</xs:documentation>
+			<xs:documentation xml:lang="hu">Lehívási stílus: Europe (lejáratkor), American (bármikor a lejáratig), Asian (átlagár), Bermuda (meghatározott napokon) vagy Other</xs:documentation>
+			<xs:documentation xml:lang="da">Udnyttelsesform: Europe (ved udløb), American (når som helst indtil udløb), Asian (gennemsnitspris), Bermuda (på fastsatte datoer) eller Other</xs:documentation>
+			<xs:documentation xml:lang="pl">Styl wykonania: Europe (w dniu wygaśnięcia), American (w dowolnym momencie do wygaśnięcia), Asian (cena średnia), Bermuda (w ustalonych terminach) lub Other</xs:documentation>
+			<xs:documentation xml:lang="sv">Lösenstil: Europe (vid förfall), American (när som helst fram till förfall), Asian (genomsnittspris), Bermuda (på fastställda datum) eller Other</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Europe"/>
+			<xs:enumeration value="American"/>
+			<xs:enumeration value="Asian"/>
+			<xs:enumeration value="Bermuda"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FixingMethodType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Kind of settlement: Delivery (physical delivery), Fixed or Cash (cash settlement); the empty value is allowed for compatibility</xs:documentation>
+			<xs:documentation xml:lang="de">Art der Abwicklung: Delivery (physische Lieferung), Fixed oder Cash (Barausgleich); der leere Wert ist aus Kompatibilitätsgründen zulässig</xs:documentation>
+			<xs:documentation xml:lang="fr">Type de règlement : Delivery (livraison physique), Fixed ou Cash (règlement en espèces) ; la valeur vide est admise pour compatibilité</xs:documentation>
+			<xs:documentation xml:lang="nl">Soort afwikkeling: Delivery (fysieke levering), Fixed of Cash (contante afwikkeling); de lege waarde is toegestaan voor compatibiliteit</xs:documentation>
+			<xs:documentation xml:lang="es">Tipo de liquidación: Delivery (entrega física), Fixed o Cash (liquidación en efectivo); el valor vacío se admite por compatibilidad</xs:documentation>
+			<xs:documentation xml:lang="it">Tipo di regolamento: Delivery (consegna fisica), Fixed o Cash (regolamento per contanti); il valore vuoto è ammesso per compatibilità</xs:documentation>
+			<xs:documentation xml:lang="cs">Druh vypořádání: Delivery (fyzická dodávka), Fixed nebo Cash (hotovostní vypořádání); prázdná hodnota je povolena kvůli kompatibilitě</xs:documentation>
+			<xs:documentation xml:lang="hu">Elszámolás módja: Delivery (fizikai szállítás), Fixed vagy Cash (készpénzes elszámolás); az üres érték a kompatibilitás miatt megengedett</xs:documentation>
+			<xs:documentation xml:lang="da">Afviklingsform: Delivery (fysisk levering), Fixed eller Cash (kontantafregning); den tomme værdi er tilladt af hensyn til kompatibilitet</xs:documentation>
+			<xs:documentation xml:lang="pl">Rodzaj rozliczenia: Delivery (dostawa fizyczna), Fixed lub Cash (rozliczenie pieniężne); pusta wartość jest dozwolona ze względu na zgodność</xs:documentation>
+			<xs:documentation xml:lang="sv">Typ av avveckling: Delivery (fysisk leverans), Fixed eller Cash (kontantavräkning); det tomma värdet är tillåtet av kompatibilitetsskäl</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Delivery"/>
+			<xs:enumeration value="Fixed"/>
+			<xs:enumeration value="Cash"/>
+			<xs:enumeration value=""/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FundClosedType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Closure for new subscriptions: HARD = nobody can buy new shares, SOFT = only existing investors can buy new shares</xs:documentation>
+			<xs:documentation xml:lang="de">Schließung für neue Zeichnungen: HARD = niemand kann neue Anteile kaufen, SOFT = nur bestehende Anleger können neue Anteile kaufen</xs:documentation>
+			<xs:documentation xml:lang="fr">Fermeture aux nouvelles souscriptions : HARD = personne ne peut acheter de nouvelles parts, SOFT = seuls les investisseurs existants peuvent en acheter</xs:documentation>
+			<xs:documentation xml:lang="nl">Sluiting voor nieuwe inschrijvingen: HARD = niemand kan nieuwe rechten kopen, SOFT = alleen bestaande beleggers kunnen nieuwe rechten kopen</xs:documentation>
+			<xs:documentation xml:lang="es">Cierre a nuevas suscripciones: HARD = nadie puede comprar nuevas participaciones, SOFT = solo los inversores existentes pueden comprarlas</xs:documentation>
+			<xs:documentation xml:lang="it">Chiusura a nuove sottoscrizioni: HARD = nessuno può acquistare nuove quote, SOFT = solo gli investitori esistenti possono acquistarle</xs:documentation>
+			<xs:documentation xml:lang="cs">Uzavření pro nové úpisy: HARD = nikdo nemůže kupovat nové podíly, SOFT = nové podíly mohou kupovat jen stávající investoři</xs:documentation>
+			<xs:documentation xml:lang="hu">Lezárás új jegyzések elől: HARD = senki sem vásárolhat új jegyeket, SOFT = csak a meglévő befektetők vásárolhatnak</xs:documentation>
+			<xs:documentation xml:lang="da">Lukning for nye tegninger: HARD = ingen kan købe nye andele, SOFT = kun eksisterende investorer kan købe nye andele</xs:documentation>
+			<xs:documentation xml:lang="pl">Zamknięcie dla nowych zapisów: HARD = nikt nie może nabywać nowych jednostek, SOFT = mogą je nabywać tylko dotychczasowi inwestorzy</xs:documentation>
+			<xs:documentation xml:lang="sv">Stängning för nya teckningar: HARD = ingen kan köpa nya andelar, SOFT = endast befintliga investerare kan köpa nya andelar</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="HARD"/>
+			<xs:enumeration value="SOFT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FundManagementType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Management style: ACTIVE or PASSIVE (tracking an index)</xs:documentation>
+			<xs:documentation xml:lang="de">Managementstil: ACTIVE (aktiv) oder PASSIVE (Nachbildung eines Index)</xs:documentation>
+			<xs:documentation xml:lang="fr">Style de gestion : ACTIVE ou PASSIVE (réplication d'un indice)</xs:documentation>
+			<xs:documentation xml:lang="nl">Beheerstijl: ACTIVE of PASSIVE (volgen van een index)</xs:documentation>
+			<xs:documentation xml:lang="es">Estilo de gestión: ACTIVE o PASSIVE (réplica de un índice)</xs:documentation>
+			<xs:documentation xml:lang="it">Stile di gestione: ACTIVE o PASSIVE (replica di un indice)</xs:documentation>
+			<xs:documentation xml:lang="cs">Styl správy: ACTIVE nebo PASSIVE (sledování indexu)</xs:documentation>
+			<xs:documentation xml:lang="hu">Kezelési stílus: ACTIVE vagy PASSIVE (index követése)</xs:documentation>
+			<xs:documentation xml:lang="da">Forvaltningsstil: ACTIVE eller PASSIVE (følger et indeks)</xs:documentation>
+			<xs:documentation xml:lang="pl">Styl zarządzania: ACTIVE lub PASSIVE (odwzorowanie indeksu)</xs:documentation>
+			<xs:documentation xml:lang="sv">Förvaltningsstil: ACTIVE eller PASSIVE (följer ett index)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ACTIVE"/>
+			<xs:enumeration value="PASSIVE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="InitialMarginMethodType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">How the initial margin is set: Interval, Fixed or None</xs:documentation>
+			<xs:documentation xml:lang="de">Wie die Ersteinschussmarge festgelegt wird: Interval, Fixed oder None</xs:documentation>
+			<xs:documentation xml:lang="fr">Mode de fixation de la marge initiale : Interval, Fixed ou None</xs:documentation>
+			<xs:documentation xml:lang="nl">Hoe de initiële marge wordt vastgesteld: Interval, Fixed of None</xs:documentation>
+			<xs:documentation xml:lang="es">Cómo se fija el margen inicial: Interval, Fixed o None</xs:documentation>
+			<xs:documentation xml:lang="it">Come viene fissato il margine iniziale: Interval, Fixed o None</xs:documentation>
+			<xs:documentation xml:lang="cs">Jak se stanoví počáteční marže: Interval, Fixed nebo None</xs:documentation>
+			<xs:documentation xml:lang="hu">A kezdeti letét meghatározásának módja: Interval, Fixed vagy None</xs:documentation>
+			<xs:documentation xml:lang="da">Hvordan startmarginen fastsættes: Interval, Fixed eller None</xs:documentation>
+			<xs:documentation xml:lang="pl">Sposób ustalania depozytu początkowego: Interval, Fixed lub None</xs:documentation>
+			<xs:documentation xml:lang="sv">Hur initialmarginalen fastställs: Interval, Fixed eller None</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Interval"/>
+			<xs:enumeration value="Fixed"/>
+			<xs:enumeration value="None"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ListingCodeType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Listing code of a security (A, B, G, K, M, S, V, Y, Z); the meaning of the codes is given at the element Listing</xs:documentation>
+			<xs:documentation xml:lang="de">Börsennotierungscode eines Wertpapiers (A, B, G, K, M, S, V, Y, Z); die Bedeutung der Codes steht beim Element Listing</xs:documentation>
+			<xs:documentation xml:lang="fr">Code de cotation d'un titre (A, B, G, K, M, S, V, Y, Z) ; la signification des codes figure à l'élément Listing</xs:documentation>
+			<xs:documentation xml:lang="nl">Noteringscode van een effect (A, B, G, K, M, S, V, Y, Z); de betekenis van de codes staat bij het element Listing</xs:documentation>
+			<xs:documentation xml:lang="es">Código de cotización de un valor (A, B, G, K, M, S, V, Y, Z); el significado de los códigos figura en el elemento Listing</xs:documentation>
+			<xs:documentation xml:lang="it">Codice di quotazione di un titolo (A, B, G, K, M, S, V, Y, Z); il significato dei codici è indicato all'elemento Listing</xs:documentation>
+			<xs:documentation xml:lang="cs">Kód kotace cenného papíru (A, B, G, K, M, S, V, Y, Z); význam kódů je uveden u prvku Listing</xs:documentation>
+			<xs:documentation xml:lang="hu">Értékpapír tőzsdei jegyzési kódja (A, B, G, K, M, S, V, Y, Z); a kódok jelentése a Listing elemnél található</xs:documentation>
+			<xs:documentation xml:lang="da">Noteringskode for et værdipapir (A, B, G, K, M, S, V, Y, Z); kodernes betydning står ved elementet Listing</xs:documentation>
+			<xs:documentation xml:lang="pl">Kod notowania papieru wartościowego (A, B, G, K, M, S, V, Y, Z); znaczenie kodów podano przy elemencie Listing</xs:documentation>
+			<xs:documentation xml:lang="sv">Noteringskod för ett värdepapper (A, B, G, K, M, S, V, Y, Z); kodernas betydelse anges vid elementet Listing</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A"/>
+			<xs:enumeration value="B"/>
+			<xs:enumeration value="G"/>
+			<xs:enumeration value="K"/>
+			<xs:enumeration value="M"/>
+			<xs:enumeration value="S"/>
+			<xs:enumeration value="V"/>
+			<xs:enumeration value="Y"/>
+			<xs:enumeration value="Z"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ListingCodeWithOTCType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Listing code as ListingCodeType plus O (over the counter), for options, futures and commodities</xs:documentation>
+			<xs:documentation xml:lang="de">Börsennotierungscode wie ListingCodeType, zusätzlich O (außerbörslich, OTC), für Optionen, Futures und Rohstoffe</xs:documentation>
+			<xs:documentation xml:lang="fr">Code de cotation comme ListingCodeType, plus O (de gré à gré), pour les options, contrats à terme et matières premières</xs:documentation>
+			<xs:documentation xml:lang="nl">Noteringscode zoals ListingCodeType, plus O (over the counter), voor opties, futures en grondstoffen</xs:documentation>
+			<xs:documentation xml:lang="es">Código de cotización como ListingCodeType, más O (OTC, extrabursátil), para opciones, futuros y materias primas</xs:documentation>
+			<xs:documentation xml:lang="it">Codice di quotazione come ListingCodeType, più O (OTC, fuori borsa), per opzioni, future e materie prime</xs:documentation>
+			<xs:documentation xml:lang="cs">Kód kotace jako ListingCodeType, navíc O (OTC, mimoburzovní), pro opce, futures a komodity</xs:documentation>
+			<xs:documentation xml:lang="hu">Tőzsdei jegyzési kód, mint a ListingCodeType, továbbá O (tőzsdén kívüli, OTC), opciókhoz, határidős ügyletekhez és nyersanyagokhoz</xs:documentation>
+			<xs:documentation xml:lang="da">Noteringskode som ListingCodeType plus O (OTC, uden for børs), for optioner, futures og råvarer</xs:documentation>
+			<xs:documentation xml:lang="pl">Kod notowania jak ListingCodeType, dodatkowo O (OTC, poza giełdą), dla opcji, kontraktów terminowych i towarów</xs:documentation>
+			<xs:documentation xml:lang="sv">Noteringskod som ListingCodeType plus O (OTC, utanför börsen), för optioner, terminer och råvaror</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="A"/>
+			<xs:enumeration value="B"/>
+			<xs:enumeration value="G"/>
+			<xs:enumeration value="K"/>
+			<xs:enumeration value="M"/>
+			<xs:enumeration value="O"/>
+			<xs:enumeration value="S"/>
+			<xs:enumeration value="V"/>
+			<xs:enumeration value="Y"/>
+			<xs:enumeration value="Z"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MarginMethodType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Frequency of margin calls: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (every two years) or Other</xs:documentation>
+			<xs:documentation xml:lang="de">Häufigkeit der Nachschussforderungen: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (alle zwei Jahre) oder Other</xs:documentation>
+			<xs:documentation xml:lang="fr">Fréquence des appels de marge : None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (tous les deux ans) ou Other</xs:documentation>
+			<xs:documentation xml:lang="nl">Frequentie van margestortingen: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (om de twee jaar) of Other</xs:documentation>
+			<xs:documentation xml:lang="es">Frecuencia de las peticiones de margen: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (cada dos años) u Other</xs:documentation>
+			<xs:documentation xml:lang="it">Frequenza delle richieste di margine: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (ogni due anni) o Other</xs:documentation>
+			<xs:documentation xml:lang="cs">Četnost výzev k dorovnání marže: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (každé dva roky) nebo Other</xs:documentation>
+			<xs:documentation xml:lang="hu">Pótbefizetési felszólítások gyakorisága: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (kétévente) vagy Other</xs:documentation>
+			<xs:documentation xml:lang="da">Hyppighed af marginkald: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (hvert andet år) eller Other</xs:documentation>
+			<xs:documentation xml:lang="pl">Częstotliwość wezwań do uzupełnienia depozytu: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (co dwa lata) lub Other</xs:documentation>
+			<xs:documentation xml:lang="sv">Frekvens för marginalsäkerhetsanrop: None, Daily, Weekly, Monthly, Quarterly, Semiannual, Annual, Biannual (vartannat år) eller Other</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Other"/>
+			<xs:enumeration value="Biannual"/>
+			<xs:enumeration value="Annual"/>
+			<xs:enumeration value="Semiannual"/>
+			<xs:enumeration value="Quarterly"/>
+			<xs:enumeration value="Monthly"/>
+			<xs:enumeration value="Weekly"/>
+			<xs:enumeration value="Daily"/>
+			<xs:enumeration value="None"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OpenClosedEndedType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Whether the fund issues and redeems units continuously (OPEN) or not (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="de">Ob der Fonds laufend Anteile ausgibt und zurücknimmt (OPEN) oder nicht (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="fr">Indique si le fonds émet et rachète des parts en continu (OPEN) ou non (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="nl">Of het fonds doorlopend rechten van deelneming uitgeeft en inkoopt (OPEN) of niet (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="es">Si el fondo emite y reembolsa participaciones de forma continua (OPEN) o no (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="it">Se il fondo emette e rimborsa quote in modo continuativo (OPEN) o no (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="cs">Zda fond průběžně vydává a odkupuje podíly (OPEN), nebo ne (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="hu">Az alap folyamatosan bocsát-e ki és vált vissza befektetési jegyeket (OPEN) vagy nem (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="da">Om fonden løbende udsteder og indløser andele (OPEN) eller ej (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="pl">Czy fundusz w sposób ciągły zbywa i odkupuje jednostki (OPEN), czy nie (CLOSED)</xs:documentation>
+			<xs:documentation xml:lang="sv">Om fonden löpande ger ut och löser in andelar (OPEN) eller inte (CLOSED)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OPEN"/>
+			<xs:enumeration value="CLOSED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="QuoteUnitType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Unit in which the price is quoted: PerUnit, Percent, Permille, Pips, Points or Other</xs:documentation>
+			<xs:documentation xml:lang="de">Einheit, in der der Preis notiert: PerUnit (je Stück), Percent, Permille, Pips, Points oder Other</xs:documentation>
+			<xs:documentation xml:lang="fr">Unité de cotation du prix : PerUnit, Percent, Permille, Pips, Points ou Other</xs:documentation>
+			<xs:documentation xml:lang="nl">Eenheid waarin de prijs genoteerd wordt: PerUnit, Percent, Permille, Pips, Points of Other</xs:documentation>
+			<xs:documentation xml:lang="es">Unidad en la que se cotiza el precio: PerUnit, Percent, Permille, Pips, Points u Other</xs:documentation>
+			<xs:documentation xml:lang="it">Unità in cui è quotato il prezzo: PerUnit, Percent, Permille, Pips, Points o Other</xs:documentation>
+			<xs:documentation xml:lang="cs">Jednotka kotace ceny: PerUnit, Percent, Permille, Pips, Points nebo Other</xs:documentation>
+			<xs:documentation xml:lang="hu">Az ár jegyzési egysége: PerUnit, Percent, Permille, Pips, Points vagy Other</xs:documentation>
+			<xs:documentation xml:lang="da">Enhed, som prisen noteres i: PerUnit, Percent, Permille, Pips, Points eller Other</xs:documentation>
+			<xs:documentation xml:lang="pl">Jednostka notowania ceny: PerUnit, Percent, Permille, Pips, Points lub Other</xs:documentation>
+			<xs:documentation xml:lang="sv">Enhet som priset noteras i: PerUnit, Percent, Permille, Pips, Points eller Other</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PerUnit"/>
+			<xs:enumeration value="Percent"/>
+			<xs:enumeration value="Permille"/>
+			<xs:enumeration value="Pips"/>
+			<xs:enumeration value="Points"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SalesCategoryType">
+		<xs:annotation>
+			<xs:appinfo source="@since 4.2.12"/>
+			<xs:documentation xml:lang="en">Sales category of the fund: PUBLIC, RETAIL, RETAIL-HNW (high-net-worth retail investors) or SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="de">Vertriebskategorie des Fonds: PUBLIC, RETAIL, RETAIL-HNW (vermögende Privatanleger) oder SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="fr">Catégorie de commercialisation du fonds : PUBLIC, RETAIL, RETAIL-HNW (investisseurs particuliers fortunés) ou SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="nl">Verkoopcategorie van het fonds: PUBLIC, RETAIL, RETAIL-HNW (vermogende particulieren) of SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="es">Categoría de comercialización del fondo: PUBLIC, RETAIL, RETAIL-HNW (inversores minoristas de alto patrimonio) o SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="it">Categoria di distribuzione del fondo: PUBLIC, RETAIL, RETAIL-HNW (investitori al dettaglio facoltosi) o SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="cs">Prodejní kategorie fondu: PUBLIC, RETAIL, RETAIL-HNW (movití drobní investoři) nebo SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="hu">Az alap értékesítési kategóriája: PUBLIC, RETAIL, RETAIL-HNW (tehetős lakossági befektetők) vagy SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="da">Fondens salgskategori: PUBLIC, RETAIL, RETAIL-HNW (formuende detailinvestorer) eller SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="pl">Kategoria dystrybucji funduszu: PUBLIC, RETAIL, RETAIL-HNW (zamożni inwestorzy detaliczni) lub SPECIAL</xs:documentation>
+			<xs:documentation xml:lang="sv">Fondens försäljningskategori: PUBLIC, RETAIL, RETAIL-HNW (förmögna privatinvesterare) eller SPECIAL</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PUBLIC"/>
+			<xs:enumeration value="RETAIL"/>
+			<xs:enumeration value="RETAIL-HNW"/>
+			<xs:enumeration value="SPECIAL"/>
+		</xs:restriction>
+	</xs:simpleType>
 	<xs:complexType name="NamesType">
 		<xs:annotation>
 			<xs:documentation xml:lang="en">Various name representations for funds or objects</xs:documentation>

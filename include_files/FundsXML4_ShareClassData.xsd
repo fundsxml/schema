@@ -197,7 +197,7 @@
 			<xs:documentation xml:lang="sv">Information om utdelning</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="ActionCode">
+			<xs:element name="ActionCode" type="ActionCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Operational code: Create(C), Modify(M) or Delete(D)</xs:documentation>
 					<xs:documentation xml:lang="de">Operationscode: Erstellen(C), Ändern(M) oder Löschen(D)</xs:documentation>
@@ -211,14 +211,6 @@
 					<xs:documentation xml:lang="pl">Kod operacyjny: Create(C), Modify(M) lub Delete(D)</xs:documentation>
 					<xs:documentation xml:lang="sv">Operativ kod: Create(C), Modify(M) eller Delete(D)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:length value="1"/>
-						<xs:enumeration value="C"/>
-						<xs:enumeration value="D"/>
-						<xs:enumeration value="M"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="DividendStatus">
 				<xs:annotation>
@@ -828,7 +820,7 @@
 			<xs:documentation xml:lang="sv">Data om teckning- och inlösenflöden</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="ActionCode">
+			<xs:element name="ActionCode" type="ActionCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Operational code: Create(C), Modify(M), Delete(D) below information</xs:documentation>
 					<xs:documentation xml:lang="de">Operationscode: Erstellen(C), Ändern(M), Löschen(D) der folgenden Informationen</xs:documentation>
@@ -842,14 +834,6 @@
 					<xs:documentation xml:lang="pl">Kod operacyjny: Create(C), Modify(M), Delete(D) poniższych informacji</xs:documentation>
 					<xs:documentation xml:lang="sv">Operativ kod: Create(C), Modify(M), Delete(D) för nedanstående information</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:length value="1"/>
-						<xs:enumeration value="C"/>
-						<xs:enumeration value="D"/>
-						<xs:enumeration value="M"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="DataGroupedBy" minOccurs="0" maxOccurs="unbounded">
 				<xs:annotation>
@@ -1595,7 +1579,7 @@
 			<xs:documentation xml:lang="sv">Data relaterad till resultatsiffror</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="ActionCode">
+			<xs:element name="ActionCode" type="ActionCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Operational code: Create(C), Modify(M), Delete(D) below information</xs:documentation>
 					<xs:documentation xml:lang="de">Operationscode: Erstellen(C), Ändern(M), Löschen(D) der folgenden Informationen</xs:documentation>
@@ -1609,13 +1593,6 @@
 					<xs:documentation xml:lang="pl">Kod operacyjny: Create(C), Modify(M), Delete(D) poniższych informacji</xs:documentation>
 					<xs:documentation xml:lang="sv">Operativ kod: Create(C), Modify(M), Delete(D) för nedanstående information</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="C"/>
-						<xs:enumeration value="D"/>
-						<xs:enumeration value="M"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="TotalReturns" minOccurs="0">
 				<xs:annotation>
@@ -2477,7 +2454,7 @@
 			<xs:documentation xml:lang="sv">Prisdata för en share class inklusive NAV och tecknings-/inlösenpriser</xs:documentation>
 		</xs:annotation>
 		<xs:sequence>
-			<xs:element name="ActionCode">
+			<xs:element name="ActionCode" type="ActionCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Operational code: Create(C), Modify(M) or Delete(D)</xs:documentation>
 					<xs:documentation xml:lang="de">Operationscode: Erstellen(C), Ändern(M) oder Löschen(D)</xs:documentation>
@@ -2491,14 +2468,6 @@
 					<xs:documentation xml:lang="pl">Kod operacyjny: Create(C), Modify(M) lub Delete(D)</xs:documentation>
 					<xs:documentation xml:lang="sv">Operativ kod: Create(C), Modify(M) eller Delete(D)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:length value="1"/>
-						<xs:enumeration value="C"/>
-						<xs:enumeration value="D"/>
-						<xs:enumeration value="M"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="NavDate" type="xs:date">
 				<xs:annotation>

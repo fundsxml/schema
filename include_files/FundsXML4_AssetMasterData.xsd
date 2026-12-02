@@ -776,7 +776,7 @@ WE ... Väder</xs:documentation>
 								<xs:documentation xml:lang="sv">MIC (ISO 10383) för den börs där råvaran handlas, t.ex. XLME</xs:documentation>
 							</xs:annotation>
 						</xs:element>
-						<xs:element name="Listing" minOccurs="0">
+						<xs:element name="Listing" minOccurs="0" type="ListingCodeWithOTCType">
 							<xs:annotation>
 								<xs:documentation xml:lang="en">Indicator whether this asset is listed at an exchange
 A   Listed at an official market
@@ -900,20 +900,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:enumeration value="A"/>
-									<xs:enumeration value="B"/>
-									<xs:enumeration value="G"/>
-									<xs:enumeration value="K"/>
-									<xs:enumeration value="M"/>
-									<xs:enumeration value="O"/>
-									<xs:enumeration value="S"/>
-									<xs:enumeration value="V"/>
-									<xs:enumeration value="Y"/>
-									<xs:enumeration value="Z"/>
-								</xs:restriction>
-							</xs:simpleType>
 						</xs:element>
 						<xs:element name="ListingUnit" minOccurs="0">
 							<xs:annotation>
@@ -2214,7 +2200,7 @@ NotASecuritisation = bedömd, inte en värdepapperisering i den mening som avses
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this bond is listed at an exchange
 A   Listed at an official market
@@ -2328,19 +2314,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ListingUnit" minOccurs="0">
 				<xs:annotation>
@@ -4047,7 +4020,7 @@ AdditionalSecurities = räntan betalas genom leverans av ytterligare värdepappe
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this bond is listed at an exchange
 A   Listed at an official market
@@ -4161,19 +4134,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ListingUnit" minOccurs="0">
 				<xs:annotation>
@@ -4610,7 +4570,7 @@ EXCH ... Utbytbara obligationer</xs:documentation>
 					<xs:documentation xml:lang="sv">Kontraktsstorlek</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="ExecutionType" minOccurs="0">
+			<xs:element name="ExecutionType" minOccurs="0" type="ExecutionPartyType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Who may exercise the option: Issuer (e.g. a call by the issuer), Bearer (e.g. a put or conversion by the holder) or Both</xs:documentation>
 					<xs:documentation xml:lang="de">Wer die Option ausüben darf: Issuer (z. B. Kündigung durch den Emittenten), Bearer (z. B. Put oder Wandlung durch den Inhaber) oder Both</xs:documentation>
@@ -4624,13 +4584,6 @@ EXCH ... Utbytbara obligationer</xs:documentation>
 					<xs:documentation xml:lang="pl">Kto może wykonać opcję: Issuer (np. wcześniejszy wykup przez emitenta), Bearer (np. put lub konwersja przez posiadacza) albo Both</xs:documentation>
 					<xs:documentation xml:lang="sv">Vem som får utöva optionen: Issuer (t.ex. inlösen av emittenten), Bearer (t.ex. put eller konvertering av innehavaren) eller Both</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Issuer"/>
-						<xs:enumeration value="Bearer"/>
-						<xs:enumeration value="Both"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="DayCountConvention" type="DayCountConventionType" minOccurs="0">
 				<xs:annotation>
@@ -4821,7 +4774,7 @@ EXCH ... Utbytbara obligationer</xs:documentation>
 					<xs:documentation xml:lang="sv">Uppgifter om emittent</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this equity is listed at an exchange
 A   Listed at an official market
@@ -4935,19 +4888,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ParValue" type="xs:decimal" minOccurs="0">
 				<xs:annotation>
@@ -5702,7 +5642,7 @@ Z   Nyemission</xs:documentation>
 					</xs:restriction>
 				</xs:simpleType>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeWithOTCType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicates wheter the instrument is listed on an exchange
 - A  Listed at official market
@@ -5826,20 +5766,6 @@ Z   Nyemission</xs:documentation>
 - Y  Upptagande på oreglerad marknad planerat
 - Z  Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="O"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="BasePrice" type="xs:decimal" minOccurs="0">
 				<xs:annotation>
@@ -5965,7 +5891,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Värderingsdatum för fixing</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="FixingType" minOccurs="0">
+			<xs:element name="FixingType" minOccurs="0" type="FixingMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="de">Delivery/Fixed/Cash</xs:documentation>
@@ -5979,16 +5905,8 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="sv">Delivery/Fixed/Cash</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Delivery"/>
-						<xs:enumeration value="Fixed"/>
-						<xs:enumeration value="Cash"/>
-						<xs:enumeration value=""/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="Quotation" minOccurs="0">
+			<xs:element name="Quotation" minOccurs="0" type="DerivativeQuotationType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Quotation</xs:documentation>
 					<xs:documentation xml:lang="de">Quotation</xs:documentation>
@@ -6002,64 +5920,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Quotation</xs:documentation>
 					<xs:documentation xml:lang="sv">Quotation</xs:documentation>
 				</xs:annotation>
-				<xs:complexType>
-					<xs:sequence>
-						<xs:element name="QuotationType" minOccurs="0">
-							<xs:annotation>
-								<xs:documentation xml:lang="en">How the instrument is quoted: as a price, a yield or otherwise</xs:documentation>
-								<xs:documentation xml:lang="de">Wie das Instrument notiert: als Preis, als Rendite oder anders</xs:documentation>
-								<xs:documentation xml:lang="fr">Mode de cotation de l'instrument : prix, rendement ou autre</xs:documentation>
-								<xs:documentation xml:lang="nl">Hoe het instrument genoteerd wordt: als prijs, als rendement of anders</xs:documentation>
-								<xs:documentation xml:lang="es">Cómo cotiza el instrumento: como precio, como rendimiento u otro</xs:documentation>
-								<xs:documentation xml:lang="it">Come è quotato lo strumento: come prezzo, come rendimento o altro</xs:documentation>
-								<xs:documentation xml:lang="cs">Jak se nástroj kotuje: cenou, výnosem nebo jinak</xs:documentation>
-								<xs:documentation xml:lang="hu">Az instrumentum jegyzési módja: árként, hozamként vagy másként</xs:documentation>
-								<xs:documentation xml:lang="da">Hvordan instrumentet noteres: som pris, som afkast eller på anden måde</xs:documentation>
-								<xs:documentation xml:lang="pl">Sposób notowania instrumentu: jako cena, rentowność lub inaczej</xs:documentation>
-								<xs:documentation xml:lang="sv">Hur instrumentet noteras: som pris, som avkastning eller på annat sätt</xs:documentation>
-							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:enumeration value="Price"/>
-									<xs:enumeration value="Yield"/>
-									<xs:enumeration value="Other"/>
-								</xs:restriction>
-							</xs:simpleType>
-						</xs:element>
-						<xs:choice>
-							<xs:element name="QuotationPercent" type="xs:float" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="de">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="fr">Quotation dans percent</xs:documentation>
-									<xs:documentation xml:lang="nl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="es">Quotation y percent</xs:documentation>
-									<xs:documentation xml:lang="it">Citazione in percentuale</xs:documentation>
-									<xs:documentation xml:lang="cs">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="hu">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="da">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="pl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="sv">Quotation in percent</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-							<xs:element name="QuotationAmount" type="AmountType" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Amount of Quotation</xs:documentation>
-									<xs:documentation xml:lang="de">Betrag von Quotation</xs:documentation>
-									<xs:documentation xml:lang="fr">Montant de Quotation</xs:documentation>
-									<xs:documentation xml:lang="nl">Bedrag van Quotation</xs:documentation>
-									<xs:documentation xml:lang="es">Importe el Quotation</xs:documentation>
-									<xs:documentation xml:lang="it">Importo della quotazione</xs:documentation>
-									<xs:documentation xml:lang="cs">Částka kotace</xs:documentation>
-									<xs:documentation xml:lang="hu">A jegyzés összege</xs:documentation>
-									<xs:documentation xml:lang="da">Beløb for notering</xs:documentation>
-									<xs:documentation xml:lang="pl">Kwota notowania (Quotation)</xs:documentation>
-									<xs:documentation xml:lang="sv">Noteringsbelopp</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-						</xs:choice>
-					</xs:sequence>
-				</xs:complexType>
 			</xs:element>
 			<xs:element name="LastTradeDate" type="xs:date" minOccurs="0">
 				<xs:annotation>
@@ -6096,7 +5956,7 @@ Z   Nyemission</xs:documentation>
 					</xs:appinfo>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="MarginMethod" minOccurs="0">
+			<xs:element name="MarginMethod" minOccurs="0" type="MarginMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 					<xs:documentation xml:lang="de">None/Täglich/Wöchentlich/Monatlich/Vierteljährlich/SemiAnnual/Jährlich/BiAnnual/Sonstig</xs:documentation>
@@ -6110,21 +5970,8 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 					<xs:documentation xml:lang="sv">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Other"/>
-						<xs:enumeration value="Biannual"/>
-						<xs:enumeration value="Annual"/>
-						<xs:enumeration value="Semiannual"/>
-						<xs:enumeration value="Quarterly"/>
-						<xs:enumeration value="Monthly"/>
-						<xs:enumeration value="Weekly"/>
-						<xs:enumeration value="Daily"/>
-						<xs:enumeration value="None"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="InitialMarginMethod" minOccurs="0">
+			<xs:element name="InitialMarginMethod" minOccurs="0" type="InitialMarginMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Interval/Fixed/None</xs:documentation>
 					<xs:documentation xml:lang="de">Interval/Fixed/None</xs:documentation>
@@ -6138,13 +5985,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Interval/Fixed/None</xs:documentation>
 					<xs:documentation xml:lang="sv">Interval/Fixed/None</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Interval"/>
-						<xs:enumeration value="Fixed"/>
-						<xs:enumeration value="None"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="InitialMarginPerContract" type="AmountType" minOccurs="0">
 				<xs:annotation>
@@ -6178,7 +6018,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Krav på maintenance margin per kontrakt enligt börsen eller clearinghuset</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="QuoteType" minOccurs="0">
+			<xs:element name="QuoteType" minOccurs="0" type="QuoteUnitType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 					<xs:documentation xml:lang="de">PerUnit/Percent/Permille/Pips/Points/Sonstig</xs:documentation>
@@ -6192,16 +6032,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 					<xs:documentation xml:lang="sv">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="PerUnit"/>
-						<xs:enumeration value="Percent"/>
-						<xs:enumeration value="Permille"/>
-						<xs:enumeration value="Pips"/>
-						<xs:enumeration value="Points"/>
-						<xs:enumeration value="Other"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="QuoteFactor" type="xs:decimal" minOccurs="0">
 				<xs:annotation>
@@ -7044,7 +6874,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Uppgifter om emittent (för listade optioner)</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeWithOTCType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicates wheter the instrument is listed on an exchange
 
@@ -7178,20 +7008,6 @@ fast/rörlig</xs:documentation>
 - Y  Upptagande på oreglerad marknad planerat
 - Z  Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="O"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="BasePrice" type="xs:decimal" minOccurs="0">
 				<xs:annotation>
@@ -7208,7 +7024,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Baspris för derivatet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="ExecutionType" minOccurs="0">
+			<xs:element name="ExecutionType" minOccurs="0" type="ExecutionPartyType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Who may exercise the option: Issuer (e.g. a call by the issuer), Bearer (e.g. a put or conversion by the holder) or Both</xs:documentation>
 					<xs:documentation xml:lang="de">Wer die Option ausüben darf: Issuer (z. B. Kündigung durch den Emittenten), Bearer (z. B. Put oder Wandlung durch den Inhaber) oder Both</xs:documentation>
@@ -7222,15 +7038,8 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Kto może wykonać opcję: Issuer (np. wcześniejszy wykup przez emitenta), Bearer (np. put lub konwersja przez posiadacza) albo Both</xs:documentation>
 					<xs:documentation xml:lang="sv">Vem som får utöva optionen: Issuer (t.ex. inlösen av emittenten), Bearer (t.ex. put eller konvertering av innehavaren) eller Both</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Issuer"/>
-						<xs:enumeration value="Bearer"/>
-						<xs:enumeration value="Both"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="ExecutionStyle" minOccurs="0">
+			<xs:element name="ExecutionStyle" minOccurs="0" type="ExecutionStyleType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Exercise style of the derivative (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 					<xs:documentation xml:lang="de">Gibt an den Ausuebungsstyle an (Europe/American/Asian/Bermuda/Other)</xs:documentation>
@@ -7244,15 +7053,6 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Styl wykonania instrumentu pochodnego (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 					<xs:documentation xml:lang="sv">Lösenstil för derivatet (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Europe"/>
-						<xs:enumeration value="American"/>
-						<xs:enumeration value="Asian"/>
-						<xs:enumeration value="Bermuda"/>
-						<xs:enumeration value="Other"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ContractSize" type="xs:decimal">
 				<xs:annotation>
@@ -7284,7 +7084,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Förfallodatum för derivatet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="CallPutIndicator">
+			<xs:element name="CallPutIndicator" type="CallPutIndicatorType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Type of the derivative (Call/Put)</xs:documentation>
 					<xs:documentation xml:lang="de">Kennzeichnet die Art des Derivats (Call/Put)</xs:documentation>
@@ -7298,12 +7098,6 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Typ instrumentu pochodnego (Call/Put)</xs:documentation>
 					<xs:documentation xml:lang="sv">Typ av derivatet (Call/Put)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="CALL"/>
-						<xs:enumeration value="PUT"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="StrikePrice" type="AmountType">
 				<xs:annotation>
@@ -7384,7 +7178,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Värderingsdatum för fixing?</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="FixingType" minOccurs="0">
+			<xs:element name="FixingType" minOccurs="0" type="FixingMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="de">Delivery/Fixed/Cash</xs:documentation>
@@ -7398,14 +7192,6 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="sv">Delivery/Fixed/Cash</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Delivery"/>
-						<xs:enumeration value="Fixed"/>
-						<xs:enumeration value="Cash"/>
-						<xs:enumeration value=""/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="FirstFixingDate" type="xs:date" minOccurs="0">
 				<xs:annotation>
@@ -7437,7 +7223,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Datum för det senaste fixing-datumet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Quotation" minOccurs="0">
+			<xs:element name="Quotation" minOccurs="0" type="DerivativeQuotationType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Quotation details</xs:documentation>
 					<xs:documentation xml:lang="de">Quotation details</xs:documentation>
@@ -7451,64 +7237,6 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Quotation details</xs:documentation>
 					<xs:documentation xml:lang="sv">Quotation details</xs:documentation>
 				</xs:annotation>
-				<xs:complexType>
-					<xs:sequence>
-						<xs:element name="QuotationType" minOccurs="0">
-							<xs:annotation>
-								<xs:documentation xml:lang="en">How the instrument is quoted: as a price, a yield or otherwise</xs:documentation>
-								<xs:documentation xml:lang="de">Wie das Instrument notiert: als Preis, als Rendite oder anders</xs:documentation>
-								<xs:documentation xml:lang="fr">Mode de cotation de l'instrument : prix, rendement ou autre</xs:documentation>
-								<xs:documentation xml:lang="nl">Hoe het instrument genoteerd wordt: als prijs, als rendement of anders</xs:documentation>
-								<xs:documentation xml:lang="es">Cómo cotiza el instrumento: como precio, como rendimiento u otro</xs:documentation>
-								<xs:documentation xml:lang="it">Come è quotato lo strumento: come prezzo, come rendimento o altro</xs:documentation>
-								<xs:documentation xml:lang="cs">Jak se nástroj kotuje: cenou, výnosem nebo jinak</xs:documentation>
-								<xs:documentation xml:lang="hu">Az instrumentum jegyzési módja: árként, hozamként vagy másként</xs:documentation>
-								<xs:documentation xml:lang="da">Hvordan instrumentet noteres: som pris, som afkast eller på anden måde</xs:documentation>
-								<xs:documentation xml:lang="pl">Sposób notowania instrumentu: jako cena, rentowność lub inaczej</xs:documentation>
-								<xs:documentation xml:lang="sv">Hur instrumentet noteras: som pris, som avkastning eller på annat sätt</xs:documentation>
-							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:enumeration value="Price"/>
-									<xs:enumeration value="Yield"/>
-									<xs:enumeration value="Other"/>
-								</xs:restriction>
-							</xs:simpleType>
-						</xs:element>
-						<xs:choice>
-							<xs:element name="QuotationPercent" type="xs:float" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="de">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="fr">Quotation dans percent</xs:documentation>
-									<xs:documentation xml:lang="nl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="es">Quotation y percent</xs:documentation>
-									<xs:documentation xml:lang="it">Citazione in percentuale</xs:documentation>
-									<xs:documentation xml:lang="cs">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="hu">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="da">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="pl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="sv">Quotation in percent</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-							<xs:element name="QuotationAmount" type="AmountType" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Amount of Quotation</xs:documentation>
-									<xs:documentation xml:lang="de">Betrag von Quotation</xs:documentation>
-									<xs:documentation xml:lang="fr">Montant de Quotation</xs:documentation>
-									<xs:documentation xml:lang="nl">Bedrag van Quotation</xs:documentation>
-									<xs:documentation xml:lang="es">Importe el Quotation</xs:documentation>
-									<xs:documentation xml:lang="it">Importo della quotazione</xs:documentation>
-									<xs:documentation xml:lang="cs">Částka kotace</xs:documentation>
-									<xs:documentation xml:lang="hu">A jegyzés összege</xs:documentation>
-									<xs:documentation xml:lang="da">Beløb for notering</xs:documentation>
-									<xs:documentation xml:lang="pl">Kwota notowania (Quotation)</xs:documentation>
-									<xs:documentation xml:lang="sv">Noteringsbelopp</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-						</xs:choice>
-					</xs:sequence>
-				</xs:complexType>
 			</xs:element>
 			<xs:element name="LastTradeDate" type="xs:date" minOccurs="0">
 				<xs:annotation>
@@ -7525,7 +7253,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Sista handelsdag för derivatet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="MarginMethod" minOccurs="0">
+			<xs:element name="MarginMethod" minOccurs="0" type="MarginMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 					<xs:documentation xml:lang="de">None/Täglich/Wöchentlich/Monatlich/Vierteljährlich/SemiAnnual/Jährlich/BiAnnual/Sonstig</xs:documentation>
@@ -7539,21 +7267,8 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 					<xs:documentation xml:lang="sv">None/Daily/Weekly/Monthly/Quarterly/SemiAnnual/Annual/BiAnnual/Other</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Other"/>
-						<xs:enumeration value="Biannual"/>
-						<xs:enumeration value="Annual"/>
-						<xs:enumeration value="Semiannual"/>
-						<xs:enumeration value="Quarterly"/>
-						<xs:enumeration value="Monthly"/>
-						<xs:enumeration value="Weekly"/>
-						<xs:enumeration value="Daily"/>
-						<xs:enumeration value="None"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="InitialMarginMethod" minOccurs="0">
+			<xs:element name="InitialMarginMethod" minOccurs="0" type="InitialMarginMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Interval/Fixed/None</xs:documentation>
 					<xs:documentation xml:lang="de">Interval/Fixed/None</xs:documentation>
@@ -7567,15 +7282,8 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">Interval/Fixed/None</xs:documentation>
 					<xs:documentation xml:lang="sv">Interval/Fixed/None</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Interval"/>
-						<xs:enumeration value="Fixed"/>
-						<xs:enumeration value="None"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="QuoteType" minOccurs="0">
+			<xs:element name="QuoteType" minOccurs="0" type="QuoteUnitType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 					<xs:documentation xml:lang="de">PerUnit/Percent/Permille/Pips/Points/Sonstig</xs:documentation>
@@ -7589,16 +7297,6 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="pl">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 					<xs:documentation xml:lang="sv">PerUnit/Percent/Permille/Pips/Points/Other</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="PerUnit"/>
-						<xs:enumeration value="Percent"/>
-						<xs:enumeration value="Permille"/>
-						<xs:enumeration value="Pips"/>
-						<xs:enumeration value="Points"/>
-						<xs:enumeration value="Other"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="QuoteFactor" type="xs:decimal" minOccurs="0">
 				<xs:annotation>
@@ -8372,7 +8070,7 @@ fast/rörlig</xs:documentation>
 					<xs:documentation xml:lang="sv">Uppgifter om emittent</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this equity is listed at an exchange
 A   Listed at an official market
@@ -8486,19 +8184,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 		</xs:sequence>
 	</xs:complexType>
@@ -9444,7 +9129,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Börs(er) där denna Share Class är noterad.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this share class is listed at an exchange
 
@@ -9568,19 +9253,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ListingUnit" minOccurs="0">
 				<xs:annotation>
@@ -10735,7 +10407,7 @@ Simple</xs:documentation>
 					<xs:documentation xml:lang="sv">Uppgifter om emittent</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Listing" minOccurs="0">
+			<xs:element name="Listing" minOccurs="0" type="ListingCodeType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Indicator whether this equity is listed at an exchange
 A   Listed at an official market
@@ -10849,19 +10521,6 @@ V   Värdepapperiserade rättigheter
 Y   Upptagande på oreglerad marknad planerat
 Z   Nyemission</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="A"/>
-						<xs:enumeration value="B"/>
-						<xs:enumeration value="G"/>
-						<xs:enumeration value="K"/>
-						<xs:enumeration value="M"/>
-						<xs:enumeration value="S"/>
-						<xs:enumeration value="V"/>
-						<xs:enumeration value="Y"/>
-						<xs:enumeration value="Z"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="IssueDate" type="xs:date" minOccurs="0">
 				<xs:annotation>
@@ -10893,7 +10552,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Baspris för derivatet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="ExecutionType" minOccurs="0">
+			<xs:element name="ExecutionType" minOccurs="0" type="ExecutionPartyType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Who may exercise the option: Issuer (e.g. a call by the issuer), Bearer (e.g. a put or conversion by the holder) or Both</xs:documentation>
 					<xs:documentation xml:lang="de">Wer die Option ausüben darf: Issuer (z. B. Kündigung durch den Emittenten), Bearer (z. B. Put oder Wandlung durch den Inhaber) oder Both</xs:documentation>
@@ -10907,15 +10566,8 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Kto może wykonać opcję: Issuer (np. wcześniejszy wykup przez emitenta), Bearer (np. put lub konwersja przez posiadacza) albo Both</xs:documentation>
 					<xs:documentation xml:lang="sv">Vem som får utöva optionen: Issuer (t.ex. inlösen av emittenten), Bearer (t.ex. put eller konvertering av innehavaren) eller Both</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Issuer"/>
-						<xs:enumeration value="Bearer"/>
-						<xs:enumeration value="Both"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
-			<xs:element name="ExecutionStyle" minOccurs="0">
+			<xs:element name="ExecutionStyle" minOccurs="0" type="ExecutionStyleType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Exercise style of the derivative (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 					<xs:documentation xml:lang="de">Gibt an den Ausuebungsstyle an (Europe/American/Asian/Bermuda/Other)</xs:documentation>
@@ -10929,15 +10581,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Styl wykonania instrumentu pochodnego (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 					<xs:documentation xml:lang="sv">Lösenstil för derivatet (Europe/American/Asian/Bermuda/Other)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Europe"/>
-						<xs:enumeration value="American"/>
-						<xs:enumeration value="Asian"/>
-						<xs:enumeration value="Bermuda"/>
-						<xs:enumeration value="Other"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="ContractSize" type="xs:decimal">
 				<xs:annotation>
@@ -10969,7 +10612,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Förfallodatum för derivatet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="CallPutIndicator">
+			<xs:element name="CallPutIndicator" type="CallPutIndicatorType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Type of the derivative (Call/Put)</xs:documentation>
 					<xs:documentation xml:lang="de">Kennzeichnet die Art des Derivats (Call/Put)</xs:documentation>
@@ -10983,12 +10626,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Typ instrumentu pochodnego (Call/Put)</xs:documentation>
 					<xs:documentation xml:lang="sv">Typ av derivatet (Call/Put)</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="CALL"/>
-						<xs:enumeration value="PUT"/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="StrikePrice" type="AmountType">
 				<xs:annotation>
@@ -11069,7 +10706,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Värderingsdatum för fixing?</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="FixingType" minOccurs="0">
+			<xs:element name="FixingType" minOccurs="0" type="FixingMethodType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="de">Delivery/Fixed/Cash</xs:documentation>
@@ -11083,14 +10720,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Delivery/Fixed/Cash</xs:documentation>
 					<xs:documentation xml:lang="sv">Delivery/Fixed/Cash</xs:documentation>
 				</xs:annotation>
-				<xs:simpleType>
-					<xs:restriction base="xs:string">
-						<xs:enumeration value="Delivery"/>
-						<xs:enumeration value="Fixed"/>
-						<xs:enumeration value="Cash"/>
-						<xs:enumeration value=""/>
-					</xs:restriction>
-				</xs:simpleType>
 			</xs:element>
 			<xs:element name="FirstFixingDate" type="xs:date" minOccurs="0">
 				<xs:annotation>
@@ -11122,7 +10751,7 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="sv">Datum för det senaste fixing-datumet</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="Quotation" minOccurs="0">
+			<xs:element name="Quotation" minOccurs="0" type="DerivativeQuotationType">
 				<xs:annotation>
 					<xs:documentation xml:lang="en">Quotation</xs:documentation>
 					<xs:documentation xml:lang="de">Quotation</xs:documentation>
@@ -11136,64 +10765,6 @@ Z   Nyemission</xs:documentation>
 					<xs:documentation xml:lang="pl">Quotation</xs:documentation>
 					<xs:documentation xml:lang="sv">Quotation</xs:documentation>
 				</xs:annotation>
-				<xs:complexType>
-					<xs:sequence>
-						<xs:element name="QuotationType" minOccurs="0">
-							<xs:annotation>
-								<xs:documentation xml:lang="en">How the instrument is quoted: as a price, a yield or otherwise</xs:documentation>
-								<xs:documentation xml:lang="de">Wie das Instrument notiert: als Preis, als Rendite oder anders</xs:documentation>
-								<xs:documentation xml:lang="fr">Mode de cotation de l'instrument : prix, rendement ou autre</xs:documentation>
-								<xs:documentation xml:lang="nl">Hoe het instrument genoteerd wordt: als prijs, als rendement of anders</xs:documentation>
-								<xs:documentation xml:lang="es">Cómo cotiza el instrumento: como precio, como rendimiento u otro</xs:documentation>
-								<xs:documentation xml:lang="it">Come è quotato lo strumento: come prezzo, come rendimento o altro</xs:documentation>
-								<xs:documentation xml:lang="cs">Jak se nástroj kotuje: cenou, výnosem nebo jinak</xs:documentation>
-								<xs:documentation xml:lang="hu">Az instrumentum jegyzési módja: árként, hozamként vagy másként</xs:documentation>
-								<xs:documentation xml:lang="da">Hvordan instrumentet noteres: som pris, som afkast eller på anden måde</xs:documentation>
-								<xs:documentation xml:lang="pl">Sposób notowania instrumentu: jako cena, rentowność lub inaczej</xs:documentation>
-								<xs:documentation xml:lang="sv">Hur instrumentet noteras: som pris, som avkastning eller på annat sätt</xs:documentation>
-							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:enumeration value="Price"/>
-									<xs:enumeration value="Yield"/>
-									<xs:enumeration value="Other"/>
-								</xs:restriction>
-							</xs:simpleType>
-						</xs:element>
-						<xs:choice>
-							<xs:element name="QuotationPercent" type="xs:float" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="de">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="fr">Quotation dans percent</xs:documentation>
-									<xs:documentation xml:lang="nl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="es">Quotation y percent</xs:documentation>
-									<xs:documentation xml:lang="it">Citazione in percentuale</xs:documentation>
-									<xs:documentation xml:lang="cs">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="hu">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="da">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="pl">Quotation in percent</xs:documentation>
-									<xs:documentation xml:lang="sv">Quotation in percent</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-							<xs:element name="QuotationAmount" type="AmountType" minOccurs="0">
-								<xs:annotation>
-									<xs:documentation xml:lang="en">Amount of Quotation</xs:documentation>
-									<xs:documentation xml:lang="de">Betrag von Quotation</xs:documentation>
-									<xs:documentation xml:lang="fr">Montant de Quotation</xs:documentation>
-									<xs:documentation xml:lang="nl">Bedrag van Quotation</xs:documentation>
-									<xs:documentation xml:lang="es">Importe el Quotation</xs:documentation>
-									<xs:documentation xml:lang="it">Importo della quotazione</xs:documentation>
-									<xs:documentation xml:lang="cs">Částka kotace</xs:documentation>
-									<xs:documentation xml:lang="hu">A jegyzés összege</xs:documentation>
-									<xs:documentation xml:lang="da">Beløb for notering</xs:documentation>
-									<xs:documentation xml:lang="pl">Kwota notowania (Quotation)</xs:documentation>
-									<xs:documentation xml:lang="sv">Noteringsbelopp</xs:documentation>
-								</xs:annotation>
-							</xs:element>
-						</xs:choice>
-					</xs:sequence>
-				</xs:complexType>
 			</xs:element>
 			<xs:element name="LastTradeDate" type="xs:date" minOccurs="0">
 				<xs:annotation>

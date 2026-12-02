@@ -124,6 +124,7 @@ EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
 
 ### Fixed
 
+- `AssetDetails/Repo/Legs/Leg/ReferenceRateIndexUniqueID`: type changed from `xs:ID` to `xs:IDREF`. The element links to the index asset in `AssetMasterData`, so a correct reference repeated that asset's `UniqueID` and made the document invalid as a duplicate ID, while a reference to a missing asset went unnoticed. Documents with a correct reference now validate; a reference to a non-existent asset is reported
 - TPT V7 and V8, `Redemption/PIK` (TPT 146): contradicting facets `minInclusive=1` / `maxInclusive=2` removed. The values `0` (no PIK), `3` and `4` of the enumeration were rejected before
 - TPT V6, V7 `LookThroughIdentifier` and V8 `OriginalPortfolioIdentification` (TPT 95): type changed from `ISINType` to `xs:string`, as the datapoint allows "ISIN or CUSIP or any other identification"
 - `TripartiteTemplateSolvencyII_V8`: `@since` corrected to 4.2.12, and the non-English documentation named version 7.0 and its date

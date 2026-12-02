@@ -108,6 +108,20 @@ Portfolio data (`FundsXML4_PortfolioData.xsd`), `Position` before `CustomAttribu
 
 TPT 95 (original portfolio of look-through positions) needs no element: FundsXML keeps the fund hierarchy (investee fund as position of type `ShareClass` with its own `Funds/Fund` block, or `Portfolio/PositionsDecomposed`).
 
+Liquidity management tools (`FundsXML4_FundStaticData.xsd`), optional:
+
+- `FundStaticData/LiquidityManagement` and `SubfundStaticData/LiquidityManagement` – liquidity management tools selected for the fund or subfund, one `Tool` per selected tool (`SUSPENSION`, `REDEMPTION_GATE`, `NOTICE_PERIOD_EXTENSION`, `REDEMPTION_FEE`, `SWING_PRICING`, `DUAL_PRICING`, `ANTI_DILUTION_LEVY`, `REDEMPTION_IN_KIND`, `SIDE_POCKETS`); at least two tools other than suspension and side pockets have to be selected
+
+Redemption restrictions of the share class (`FundsXML4_ShareClassData.xsd`), `ShareClass/RedemptionRestrictions`, optional:
+
+- `NoticePeriodMonths` – number of months by which a redemption has to be announced, as a standing feature of the share class (not a notice period extended as a liquidity management tool)
+- `RedemptionAllowance` – amount an investor may redeem per period (`CALENDAR_MONTH`, `CALENDAR_HALF_YEAR`, `CALENDAR_YEAR`) without observing the minimum holding period and the notice period; repeatable, optionally limited to units acquired in a date range (`AppliesToUnitsAcquiredFrom` / `To`) and to a validity period (`ValidFrom` / `ValidTo`)
+
+EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
+
+- `TargetMarket/ClientObjectives/OtherSpecificInvestmentNeed` (05115) – `N` (no), `I` (Islamic banking) or `O` (other)
+- `AdditionalInformationUK2/ProducesClientFacingDisclosuresUK` (10060) – see Changed
+
 ### Fixed
 
 - TPT V7 and V8, `Redemption/PIK` (TPT 146): contradicting facets `minInclusive=1` / `maxInclusive=2` removed. The values `0` (no PIK), `3` and `4` of the enumeration were rejected before
@@ -118,6 +132,8 @@ TPT 95 (original portfolio of look-through positions) needs no element: FundsXML
 - `ControlData/Version`: enumeration value `4.2.12` added, so that documents using the elements introduced in this version can declare it
 
 ### Changed
+
+- EMT V4.2 and V4.3, `AdditionalInformationUK2/OtherSpecificInvestmentNeed` renamed to `ProducesClientFacingDisclosuresUK`: the element carries datapoint 10060 (client-facing disclosures produced: `Y`, `I`, `N`), not the specific investment need, which is now `TargetMarket/ClientObjectives/OtherSpecificInvestmentNeed` (05115). The old name remains valid as a deprecated alternative in an `xs:choice`, so existing documents stay valid; one of the two names may be used, not both. It will be removed in a future version
 
 - Documentation only, no structural change:
   - EET fields 80020 to 80050 (four template versions) and 20170: the English documentation contained Spanish text; English wording restored, and the Spanish text of 20170 moved to its own slot

@@ -8920,6 +8920,7 @@ Det finns ingen Negative Target Market</xs:documentation>
 									</xs:element>
 																		<xs:element name="OtherSpecificInvestmentNeed" minOccurs="0">
 																			<xs:annotation>
+																				<xs:appinfo source="@since 4.2.12"/>
 																				<xs:documentation xml:lang="en">05115: No, Islamic banking or Other
 									N...No, 
 									I... Islamic banking 
@@ -10741,58 +10742,114 @@ O – Andra lokala krav eller förfaranden"
 </xs:documentation>
 							</xs:annotation>
 						</xs:element>
-						<xs:element name="ProducesClientFacingDisclosuresUK" minOccurs="0">
-							<xs:annotation>
-								<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
+						<xs:choice minOccurs="0">
+							<xs:element name="OtherSpecificInvestmentNeed" minOccurs="0">
+								<xs:annotation>
+									<xs:appinfo source="@deprecated renamed to ProducesClientFacingDisclosuresUK (datapoint 10060); will no longer be supported in a future FundsXML schema version"/>
+									<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
 I - There is an intention to produce a CFD
 N - No, there is no intention to produce a CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
+									<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
 I - Es besteht die Absicht, ein CFD zu erstellen
 N - Nein, es besteht keine Absicht, ein CFD zu erstellen"</xs:documentation>
-								<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
+									<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
 I - Il y a l'intention de produire un CFD
 N - Non, il n'y a pas l'intention de produire un CFD"</xs:documentation>
-								<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
+									<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
 I - Er is een voornemen om een CFD op te stellen
 N - Nee, er is geen voornemen om een CFD op te stellen"
 </xs:documentation>
-								<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
+									<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
 I - Existe la intención de producir un CFD
 N - No, no existe la intención de producir un CFD"</xs:documentation>
-								<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
+									<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
 I - C'è l'intenzione di produrre un CFD
 N - No, non c'è l'intenzione di produrre un CFD"</xs:documentation>
-								<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
+									<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
 I - Existuje záměr CFD vytvořit
 N - Ne, neexistuje záměr CFD vytvořit"
 </xs:documentation>
-								<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
+									<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
 I - Szándék van CFD előállítására
 N - Nem, nincs szándék CFD előállítására"
 </xs:documentation>
-								<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
+									<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
 I - Der er en hensigt om at producere et CFD
 N - Nej, der er ingen hensigt om at producere et CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
+									<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
 I - Istnieje zamiar sporządzenia CFD
 N - Nie, nie ma zamiaru sporządzenia CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
+									<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
 I - Det finns en avsikt att ta fram ett CFD
 N - Nej, det finns ingen avsikt att ta fram ett CFD"
 </xs:documentation>
-							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:length value="1"/>
-									<xs:enumeration value="Y"/>
-									<xs:enumeration value="I"/>
-									<xs:enumeration value="N"/>
-								</xs:restriction>
-							</xs:simpleType>
-						</xs:element>
+								</xs:annotation>
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:length value="1"/>
+										<xs:enumeration value="Y"/>
+										<xs:enumeration value="I"/>
+										<xs:enumeration value="N"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="ProducesClientFacingDisclosuresUK" minOccurs="0">
+								<xs:annotation>
+									<xs:appinfo source="@since 4.2.12"/>
+									<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
+I - There is an intention to produce a CFD
+N - No, there is no intention to produce a CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
+I - Es besteht die Absicht, ein CFD zu erstellen
+N - Nein, es besteht keine Absicht, ein CFD zu erstellen"</xs:documentation>
+									<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
+I - Il y a l'intention de produire un CFD
+N - Non, il n'y a pas l'intention de produire un CFD"</xs:documentation>
+									<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
+I - Er is een voornemen om een CFD op te stellen
+N - Nee, er is geen voornemen om een CFD op te stellen"
+</xs:documentation>
+									<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
+I - Existe la intención de producir un CFD
+N - No, no existe la intención de producir un CFD"</xs:documentation>
+									<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
+I - C'è l'intenzione di produrre un CFD
+N - No, non c'è l'intenzione di produrre un CFD"</xs:documentation>
+									<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
+I - Existuje záměr CFD vytvořit
+N - Ne, neexistuje záměr CFD vytvořit"
+</xs:documentation>
+									<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
+I - Szándék van CFD előállítására
+N - Nem, nincs szándék CFD előállítására"
+</xs:documentation>
+									<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
+I - Der er en hensigt om at producere et CFD
+N - Nej, der er ingen hensigt om at producere et CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
+I - Istnieje zamiar sporządzenia CFD
+N - Nie, nie ma zamiaru sporządzenia CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
+I - Det finns en avsikt att ta fram ett CFD
+N - Nej, det finns ingen avsikt att ta fram ett CFD"
+</xs:documentation>
+								</xs:annotation>
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:length value="1"/>
+										<xs:enumeration value="Y"/>
+										<xs:enumeration value="I"/>
+										<xs:enumeration value="N"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+						</xs:choice>
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>
@@ -12756,6 +12813,7 @@ Det finns ingen Negative Target Market</xs:documentation>
 									</xs:element>
 																		<xs:element name="OtherSpecificInvestmentNeed" minOccurs="0">
 																			<xs:annotation>
+																				<xs:appinfo source="@since 4.2.12"/>
 																				<xs:documentation xml:lang="en">05115: No, Islamic banking or Other
 									N...No, 
 									I... Islamic banking 
@@ -14577,58 +14635,114 @@ O – Andra lokala krav eller förfaranden"
 </xs:documentation>
 							</xs:annotation>
 						</xs:element>
-						<xs:element name="ProducesClientFacingDisclosuresUK" minOccurs="0">
-							<xs:annotation>
-								<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
+						<xs:choice minOccurs="0">
+							<xs:element name="OtherSpecificInvestmentNeed" minOccurs="0">
+								<xs:annotation>
+									<xs:appinfo source="@deprecated renamed to ProducesClientFacingDisclosuresUK (datapoint 10060); will no longer be supported in a future FundsXML schema version"/>
+									<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
 I - There is an intention to produce a CFD
 N - No, there is no intention to produce a CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
+									<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
 I - Es besteht die Absicht, ein CFD zu erstellen
 N - Nein, es besteht keine Absicht, ein CFD zu erstellen"</xs:documentation>
-								<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
+									<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
 I - Il y a l'intention de produire un CFD
 N - Non, il n'y a pas l'intention de produire un CFD"</xs:documentation>
-								<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
+									<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
 I - Er is een voornemen om een CFD op te stellen
 N - Nee, er is geen voornemen om een CFD op te stellen"
 </xs:documentation>
-								<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
+									<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
 I - Existe la intención de producir un CFD
 N - No, no existe la intención de producir un CFD"</xs:documentation>
-								<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
+									<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
 I - C'è l'intenzione di produrre un CFD
 N - No, non c'è l'intenzione di produrre un CFD"</xs:documentation>
-								<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
+									<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
 I - Existuje záměr CFD vytvořit
 N - Ne, neexistuje záměr CFD vytvořit"
 </xs:documentation>
-								<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
+									<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
 I - Szándék van CFD előállítására
 N - Nem, nincs szándék CFD előállítására"
 </xs:documentation>
-								<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
+									<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
 I - Der er en hensigt om at producere et CFD
 N - Nej, der er ingen hensigt om at producere et CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
+									<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
 I - Istnieje zamiar sporządzenia CFD
 N - Nie, nie ma zamiaru sporządzenia CFD"
 </xs:documentation>
-								<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
+									<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
 I - Det finns en avsikt att ta fram ett CFD
 N - Nej, det finns ingen avsikt att ta fram ett CFD"
 </xs:documentation>
-							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:length value="1"/>
-									<xs:enumeration value="Y"/>
-									<xs:enumeration value="I"/>
-									<xs:enumeration value="N"/>
-								</xs:restriction>
-							</xs:simpleType>
-						</xs:element>
+								</xs:annotation>
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:length value="1"/>
+										<xs:enumeration value="Y"/>
+										<xs:enumeration value="I"/>
+										<xs:enumeration value="N"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+							<xs:element name="ProducesClientFacingDisclosuresUK" minOccurs="0">
+								<xs:annotation>
+									<xs:appinfo source="@since 4.2.12"/>
+									<xs:documentation xml:lang="en">10060: "Y - Yes, there is a CFD
+I - There is an intention to produce a CFD
+N - No, there is no intention to produce a CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="de">10060: "Y - Ja, es gibt ein CFD
+I - Es besteht die Absicht, ein CFD zu erstellen
+N - Nein, es besteht keine Absicht, ein CFD zu erstellen"</xs:documentation>
+									<xs:documentation xml:lang="fr">10060: "Y - Oui, il y a un CFD
+I - Il y a l'intention de produire un CFD
+N - Non, il n'y a pas l'intention de produire un CFD"</xs:documentation>
+									<xs:documentation xml:lang="nl">10060: "Y - Ja, er is een CFD
+I - Er is een voornemen om een CFD op te stellen
+N - Nee, er is geen voornemen om een CFD op te stellen"
+</xs:documentation>
+									<xs:documentation xml:lang="es">10060: "Y - Sí, hay un CFD
+I - Existe la intención de producir un CFD
+N - No, no existe la intención de producir un CFD"</xs:documentation>
+									<xs:documentation xml:lang="it">10060: "Y - Sì, c'è un CFD
+I - C'è l'intenzione di produrre un CFD
+N - No, non c'è l'intenzione di produrre un CFD"</xs:documentation>
+									<xs:documentation xml:lang="cs">10060: "Y - Ano, CFD existuje
+I - Existuje záměr CFD vytvořit
+N - Ne, neexistuje záměr CFD vytvořit"
+</xs:documentation>
+									<xs:documentation xml:lang="hu">10060: "Y - Igen, van CFD
+I - Szándék van CFD előállítására
+N - Nem, nincs szándék CFD előállítására"
+</xs:documentation>
+									<xs:documentation xml:lang="da">10060: "Y - Ja, der er et CFD
+I - Der er en hensigt om at producere et CFD
+N - Nej, der er ingen hensigt om at producere et CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="pl">10060: "Y - Tak, istnieje CFD
+I - Istnieje zamiar sporządzenia CFD
+N - Nie, nie ma zamiaru sporządzenia CFD"
+</xs:documentation>
+									<xs:documentation xml:lang="sv">10060: "Y - Ja, det finns ett CFD
+I - Det finns en avsikt att ta fram ett CFD
+N - Nej, det finns ingen avsikt att ta fram ett CFD"
+</xs:documentation>
+								</xs:annotation>
+								<xs:simpleType>
+									<xs:restriction base="xs:string">
+										<xs:length value="1"/>
+										<xs:enumeration value="Y"/>
+										<xs:enumeration value="I"/>
+										<xs:enumeration value="N"/>
+									</xs:restriction>
+								</xs:simpleType>
+							</xs:element>
+						</xs:choice>
 					</xs:sequence>
 				</xs:complexType>
 			</xs:element>

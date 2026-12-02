@@ -3834,7 +3834,7 @@
 							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
-									<xs:element name="MarketIdentifierCode" minOccurs="0">
+									<xs:element name="MarketIdentifierCode" minOccurs="0" type="MICCodeType">
 										<xs:annotation>
 											<xs:documentation xml:lang="en">The Market Identifier Code (MIC) is a unique identification code used to identify securities trading exchanges, regulated and non-regulated trading markets. The MIC is a four alpha character code, and is defined in ISO 10383.</xs:documentation>
 											<xs:documentation xml:lang="de">Der Market Identifier Code (MIC) ist ein eindeutiger Identifikationscode zur Kennzeichnung von Wertpapierbörsen und regulierten sowie nicht regulierten Handelsplätzen. Der MIC ist ein vierstelliger Buchstabencode gemäß ISO 10383.</xs:documentation>
@@ -3848,11 +3848,6 @@
 											<xs:documentation xml:lang="pl">Market Identifier Code (MIC) to unikalny kod identyfikacyjny używany do identyfikacji giełd papierów wartościowych, regulowanych i nieregulowanych rynków obrotu. MIC jest czteroliterowym kodem alfabetycznym i jest zdefiniowany w normie ISO 10383.</xs:documentation>
 											<xs:documentation xml:lang="sv">Market Identifier Code (MIC) är en unik identifieringskod som används för att identifiera handelsplatser för värdepapper, reglerade och icke-reglerade handelsmarknader. MIC är en kod med fyra alfabetiska tecken och definieras i ISO 10383.</xs:documentation>
 										</xs:annotation>
-										<xs:simpleType>
-											<xs:restriction base="xs:string">
-												<xs:length value="4"/>
-											</xs:restriction>
-										</xs:simpleType>
 									</xs:element>
 									<xs:element name="NAVCurrency" type="ISOCurrencyCodeType" minOccurs="0">
 										<xs:annotation>

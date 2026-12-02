@@ -142,6 +142,11 @@ EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
 
 - EMT V4.2 and V4.3, `AdditionalInformationUK2/OtherSpecificInvestmentNeed` renamed to `ProducesClientFacingDisclosuresUK`: the element carries datapoint 10060 (client-facing disclosures produced: `Y`, `I`, `N`), not the specific investment need, which is now `TargetMarket/ClientObjectives/OtherSpecificInvestmentNeed` (05115). The old name remains valid as a deprecated alternative in an `xs:choice`, so existing documents stay valid; one of the two names may be used, not both. It will be removed in a future version
 
+- Exchange fields use `MICCodeType` (ISO 10383), which now also checks the form of the code: four upper-case letters or digits (`[A-Z0-9]{4}`, e.g. `XETR`, `XNYS`). Valid MICs stay valid; values that are not MICs are now reported:
+  - `MICCodeType` (`FundsXML4_Core.xsd`): pattern added to the length restriction. This affects all elements of the type: `AssetDetails/*/StockMarket`, `Transaction/Exchange` and the EMIR `ExecutionVenue`
+  - `AssetDetails/Commodity/StockMarket` (`FundsXML4_AssetMasterData.xsd`): type changed from `xs:string` to `MICCodeType`, like `StockMarket` of the other asset types
+  - `StockExchanges/Exchange` of fund and subfund (`FundsXML4_FundStaticData.xsd`) and `ShareClass/MarketPlaces/MarketPlace/MarketIdentifierCode` (`FundsXML4_ShareClassData.xsd`): the anonymous four-character string type is replaced by `MICCodeType`
+
 - Documentation only, no structural change:
   - EET fields 80020 to 80050 (four template versions) and 20170: the English documentation contained Spanish text; English wording restored, and the Spanish text of 20170 moved to its own slot
   - `AssetMasterData`: the French, Dutch, Czech, Hungarian, Danish, Polish and Swedish documentation of `AssetDetails/Loan`, `AssetDetails/Right`, `Ratings/Rating`, `RealEstateCompany`, `Yields`, `Coupon/Type`, `Coupon/PaymentFrequency`, `Coupon/BaseIndex`, `Redemption/Frequency`, `ConvertibleBond/ConversionRatio` and `ConvertibleBond/ContractSize` repeated the Spanish or a placeholder text and is now translated; a few Spanish and Italian texts of these elements were corrected as well

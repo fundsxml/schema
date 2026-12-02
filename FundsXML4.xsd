@@ -1487,19 +1487,19 @@ WE ... Väder</xs:documentation>
 								<xs:documentation xml:lang="sv">Beskrivning av råvara (t.ex. guld, koppar, kött, ...)</xs:documentation>
 							</xs:annotation>
 						</xs:element>
-						<xs:element name="StockMarket" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+						<xs:element name="StockMarket" type="MICCodeType" minOccurs="0" maxOccurs="unbounded">
 							<xs:annotation>
-								<xs:documentation xml:lang="en">Exchange at which this asset is listed.</xs:documentation>
-								<xs:documentation xml:lang="de">Gibt den Boerseplatz an an dem das Wertpapier notiert</xs:documentation>
-								<xs:documentation xml:lang="fr">Bourse at qui ce actif est listed.</xs:documentation>
-								<xs:documentation xml:lang="nl">Beurs waarop dit effect is genoteerd.</xs:documentation>
-								<xs:documentation xml:lang="es">Bolsa en cual este activo es cotizado.</xs:documentation>
-								<xs:documentation xml:lang="it">Borsa in cui è quotata questa risorsa.</xs:documentation>
-								<xs:documentation xml:lang="cs">Burza, na které je toto aktivum kotováno.</xs:documentation>
-								<xs:documentation xml:lang="hu">A tőzsde, amelyen ez az eszköz jegyzve van.</xs:documentation>
-								<xs:documentation xml:lang="da">Børs, hvor dette aktiv er noteret.</xs:documentation>
-								<xs:documentation xml:lang="pl">Giełda, na której notowane jest to aktywo.</xs:documentation>
-								<xs:documentation xml:lang="sv">Börs där denna tillgång är noterad.</xs:documentation>
+								<xs:documentation xml:lang="en">MIC (ISO 10383) of the exchange at which this commodity is traded, e.g. XLME</xs:documentation>
+								<xs:documentation xml:lang="de">MIC (ISO 10383) der Börse, an der der Rohstoff gehandelt wird, z. B. XLME</xs:documentation>
+								<xs:documentation xml:lang="fr">MIC (ISO 10383) de la bourse où cette matière première est négociée, p. ex. XLME</xs:documentation>
+								<xs:documentation xml:lang="nl">MIC (ISO 10383) van de beurs waar deze grondstof wordt verhandeld, bijv. XLME</xs:documentation>
+								<xs:documentation xml:lang="es">MIC (ISO 10383) de la bolsa en la que se negocia esta materia prima, p. ej. XLME</xs:documentation>
+								<xs:documentation xml:lang="it">MIC (ISO 10383) della borsa in cui è negoziata questa materia prima, ad es. XLME</xs:documentation>
+								<xs:documentation xml:lang="cs">MIC (ISO 10383) burzy, na které se tato komodita obchoduje, např. XLME</xs:documentation>
+								<xs:documentation xml:lang="hu">Annak a tőzsdének a MIC-kódja (ISO 10383), ahol ezzel a nyersanyaggal kereskednek, pl. XLME</xs:documentation>
+								<xs:documentation xml:lang="da">MIC (ISO 10383) for den børs, hvor råvaren handles, f.eks. XLME</xs:documentation>
+								<xs:documentation xml:lang="pl">MIC (ISO 10383) giełdy, na której notowany jest ten towar, np. XLME</xs:documentation>
+								<xs:documentation xml:lang="sv">MIC (ISO 10383) för den börs där råvaran handlas, t.ex. XLME</xs:documentation>
 							</xs:annotation>
 						</xs:element>
 						<xs:element name="Listing" minOccurs="0">
@@ -105398,7 +105398,7 @@ N = Nominale</xs:documentation>
 							</xs:annotation>
 							<xs:complexType>
 								<xs:sequence>
-									<xs:element name="MarketIdentifierCode" minOccurs="0">
+									<xs:element name="MarketIdentifierCode" minOccurs="0" type="MICCodeType">
 										<xs:annotation>
 											<xs:documentation xml:lang="en">The Market Identifier Code (MIC) is a unique identification code used to identify securities trading exchanges, regulated and non-regulated trading markets. The MIC is a four alpha character code, and is defined in ISO 10383.</xs:documentation>
 											<xs:documentation xml:lang="de">Der Market Identifier Code (MIC) ist ein eindeutiger Identifikationscode zur Kennzeichnung von Wertpapierbörsen und regulierten sowie nicht regulierten Handelsplätzen. Der MIC ist ein vierstelliger Buchstabencode gemäß ISO 10383.</xs:documentation>
@@ -105412,11 +105412,6 @@ N = Nominale</xs:documentation>
 											<xs:documentation xml:lang="pl">Market Identifier Code (MIC) to unikalny kod identyfikacyjny używany do identyfikacji giełd papierów wartościowych, regulowanych i nieregulowanych rynków obrotu. MIC jest czteroliterowym kodem alfabetycznym i jest zdefiniowany w normie ISO 10383.</xs:documentation>
 											<xs:documentation xml:lang="sv">Market Identifier Code (MIC) är en unik identifieringskod som används för att identifiera handelsplatser för värdepapper, reglerade och icke-reglerade handelsmarknader. MIC är en kod med fyra alfabetiska tecken och definieras i ISO 10383.</xs:documentation>
 										</xs:annotation>
-										<xs:simpleType>
-											<xs:restriction base="xs:string">
-												<xs:length value="4"/>
-											</xs:restriction>
-										</xs:simpleType>
 									</xs:element>
 									<xs:element name="NAVCurrency" type="ISOCurrencyCodeType" minOccurs="0">
 										<xs:annotation>
@@ -119938,7 +119933,7 @@ Heltal motsvarande följande slutna lista:
 				</xs:annotation>
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="Exchange" maxOccurs="unbounded">
+						<xs:element name="Exchange" maxOccurs="unbounded" type="MICCodeType">
 							<xs:annotation>
 								<xs:documentation xml:lang="en">Stock exchange where the fund is listed</xs:documentation>
 								<xs:documentation xml:lang="de">Börse, an der der Fonds notiert ist</xs:documentation>
@@ -119952,11 +119947,6 @@ Heltal motsvarande följande slutna lista:
 								<xs:documentation xml:lang="pl">Giełda, na której fundusz jest notowany</xs:documentation>
 								<xs:documentation xml:lang="sv">Börs där fonden är noterad</xs:documentation>
 							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:length value="4"/>
-								</xs:restriction>
-							</xs:simpleType>
 						</xs:element>
 					</xs:sequence>
 				</xs:complexType>
@@ -123739,7 +123729,7 @@ Förvaringsinstitutets LEI</xs:documentation>
 				</xs:annotation>
 				<xs:complexType>
 					<xs:sequence>
-						<xs:element name="Exchange" maxOccurs="unbounded">
+						<xs:element name="Exchange" maxOccurs="unbounded" type="MICCodeType">
 							<xs:annotation>
 								<xs:documentation xml:lang="en">Stock exchange where the subfund is listed</xs:documentation>
 								<xs:documentation xml:lang="de">Börse, an der der Subfonds notiert ist</xs:documentation>
@@ -123753,11 +123743,6 @@ Förvaringsinstitutets LEI</xs:documentation>
 								<xs:documentation xml:lang="pl">Giełda, na której subfundusz jest notowany</xs:documentation>
 								<xs:documentation xml:lang="sv">Börs där subfunden är noterad</xs:documentation>
 							</xs:annotation>
-							<xs:simpleType>
-								<xs:restriction base="xs:string">
-									<xs:length value="4"/>
-								</xs:restriction>
-							</xs:simpleType>
 						</xs:element>
 					</xs:sequence>
 				</xs:complexType>
@@ -131511,20 +131496,21 @@ YEAR</xs:documentation>
 	</xs:simpleType>
 	<xs:simpleType name="MICCodeType">
 		<xs:annotation>
-			<xs:documentation xml:lang="en">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="de">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="fr">Code d'identification de marché - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="nl">Marktidentificatiecode - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="es">Código de Identificador de Mercado - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="it">Codice identificativo del mercato - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="cs">Identifikační kód trhu - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="hu">Piaci azonosító kód - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="da">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="pl">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="sv">Market Identifier Code - ISO 10383</xs:documentation>
+			<xs:documentation xml:lang="en">Market Identifier Code (MIC) according to ISO 10383: four upper-case letters or digits, e.g. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="de">Market Identifier Code (MIC) gemäß ISO 10383: vier Großbuchstaben oder Ziffern, z. B. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="fr">Code d'identification de marché (MIC) selon ISO 10383 : quatre lettres majuscules ou chiffres, p. ex. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="nl">Marktidentificatiecode (MIC) volgens ISO 10383: vier hoofdletters of cijfers, bijv. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="es">Código de identificación de mercado (MIC) según ISO 10383: cuatro letras mayúsculas o dígitos, p. ej. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="it">Codice identificativo del mercato (MIC) secondo ISO 10383: quattro lettere maiuscole o cifre, ad es. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="cs">Identifikační kód trhu (MIC) podle ISO 10383: čtyři velká písmena nebo číslice, např. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="hu">Piaci azonosító kód (MIC) az ISO 10383 szerint: négy nagybetű vagy számjegy, pl. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="da">Market Identifier Code (MIC) efter ISO 10383: fire store bogstaver eller cifre, f.eks. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="pl">Kod identyfikacyjny rynku (MIC) zgodnie z ISO 10383: cztery wielkie litery lub cyfry, np. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="sv">Market Identifier Code (MIC) enligt ISO 10383: fyra versaler eller siffror, t.ex. XETR, XNYS</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="xs:string">
 			<xs:length value="4"/>
+			<xs:pattern value="[A-Z0-9]{4}"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:simpleType name="NACECodeType">

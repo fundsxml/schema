@@ -2731,20 +2731,21 @@ Partiell säkring: Öppen position som eliminerar mindre än 90 % men mer än 0 
 	</xs:simpleType>
 	<xs:simpleType name="MICCodeType">
 		<xs:annotation>
-			<xs:documentation xml:lang="en">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="de">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="fr">Code d'identification de marché - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="nl">Marktidentificatiecode - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="es">Código de Identificador de Mercado - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="it">Codice identificativo del mercato - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="cs">Identifikační kód trhu - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="hu">Piaci azonosító kód - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="da">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="pl">Market Identifier Code - ISO 10383</xs:documentation>
-			<xs:documentation xml:lang="sv">Market Identifier Code - ISO 10383</xs:documentation>
+			<xs:documentation xml:lang="en">Market Identifier Code (MIC) according to ISO 10383: four upper-case letters or digits, e.g. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="de">Market Identifier Code (MIC) gemäß ISO 10383: vier Großbuchstaben oder Ziffern, z. B. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="fr">Code d'identification de marché (MIC) selon ISO 10383 : quatre lettres majuscules ou chiffres, p. ex. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="nl">Marktidentificatiecode (MIC) volgens ISO 10383: vier hoofdletters of cijfers, bijv. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="es">Código de identificación de mercado (MIC) según ISO 10383: cuatro letras mayúsculas o dígitos, p. ej. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="it">Codice identificativo del mercato (MIC) secondo ISO 10383: quattro lettere maiuscole o cifre, ad es. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="cs">Identifikační kód trhu (MIC) podle ISO 10383: čtyři velká písmena nebo číslice, např. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="hu">Piaci azonosító kód (MIC) az ISO 10383 szerint: négy nagybetű vagy számjegy, pl. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="da">Market Identifier Code (MIC) efter ISO 10383: fire store bogstaver eller cifre, f.eks. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="pl">Kod identyfikacyjny rynku (MIC) zgodnie z ISO 10383: cztery wielkie litery lub cyfry, np. XETR, XNYS</xs:documentation>
+			<xs:documentation xml:lang="sv">Market Identifier Code (MIC) enligt ISO 10383: fyra versaler eller siffror, t.ex. XETR, XNYS</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="xs:string">
 			<xs:length value="4"/>
+			<xs:pattern value="[A-Z0-9]{4}"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:complexType name="NamesType">

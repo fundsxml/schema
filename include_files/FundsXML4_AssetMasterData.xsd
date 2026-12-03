@@ -2110,29 +2110,351 @@ NotASecuritisation = bedömd, inte en värdepapperisering i den mening som avses
 			<xs:documentation xml:lang="sv">Klassificeringskoder för tillgångstyp: EQ (Equity), BO (Bond), SC (Share Class), WA (Warrant), CE (Certificate), OP (Option), FU (Future), FX (Forex), SW (Swap) osv.</xs:documentation>
 		</xs:annotation>
 		<xs:restriction base="xs:string">
-			<xs:enumeration value="EQ"/>
-			<xs:enumeration value="BO"/>
-			<xs:enumeration value="SC"/>
-			<xs:enumeration value="WA"/>
-			<xs:enumeration value="CE"/>
-			<xs:enumeration value="OP"/>
-			<xs:enumeration value="FU"/>
-			<xs:enumeration value="FX"/>
-			<xs:enumeration value="SW"/>
-			<xs:enumeration value="RP"/>
-			<xs:enumeration value="FT"/>
-			<xs:enumeration value="CM"/>
-			<xs:enumeration value="AC"/>
-			<xs:enumeration value="FE"/>
-			<xs:enumeration value="RE"/>
-			<xs:enumeration value="RT"/>
-			<xs:enumeration value="LO"/>
-			<xs:enumeration value="RI"/>
-			<xs:enumeration value="CO"/>
-			<xs:enumeration value="PE"/>
-			<xs:enumeration value="CP"/>
-			<xs:enumeration value="IX"/>
-			<xs:enumeration value="CR"/>
+			<xs:enumeration value="EQ">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Equity (share); details in AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="de">Aktie; Details in AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="fr">Action; détails dans AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="nl">Aandeel; details in AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="es">Acción; detalles en AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="it">Azione; dettagli in AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="cs">Akcie; podrobnosti v AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="hu">Részvény; részletek: AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="da">Aktie; detaljer i AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="pl">Akcja; szczegóły w AssetDetails/Equity</xs:documentation>
+					<xs:documentation xml:lang="sv">Aktie; detaljer i AssetDetails/Equity</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="BO">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Bond, including convertible bonds; details in AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="de">Anleihe, einschließlich Wandelanleihen; Details in AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="fr">Obligation, y compris les obligations convertibles; détails dans AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="nl">Obligatie, inclusief converteerbare obligaties; details in AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="es">Bono, incluidos los bonos convertibles; detalles en AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="it">Obbligazione, incluse le obbligazioni convertibili; dettagli in AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="cs">Dluhopis včetně konvertibilních dluhopisů; podrobnosti v AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="hu">Kötvény, beleértve az átváltoztatható kötvényeket; részletek: AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="da">Obligation, inklusive konvertible obligationer; detaljer i AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="pl">Obligacja, w tym obligacje zamienne; szczegóły w AssetDetails/Bond</xs:documentation>
+					<xs:documentation xml:lang="sv">Obligation, inklusive konvertibla obligationer; detaljer i AssetDetails/Bond</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SC">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Share class of an investment fund (target fund); details in AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="de">Anteilsklasse eines Investmentfonds (Zielfonds); Details in AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="fr">Catégorie de parts d'un fonds d'investissement (fonds cible); détails dans AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="nl">Aandelenklasse van een beleggingsfonds (doelfonds); details in AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="es">Clase de participaciones de un fondo de inversión (fondo objetivo); detalles en AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="it">Classe di quote di un fondo d'investimento (fondo target); dettagli in AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="cs">Třída podílů investičního fondu (cílový fond); podrobnosti v AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="hu">Befektetési alap sorozata (célalap); részletek: AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="da">Andelsklasse i en investeringsfond (målfond); detaljer i AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="pl">Klasa jednostek funduszu inwestycyjnego (fundusz docelowy); szczegóły w AssetDetails/ShareClass</xs:documentation>
+					<xs:documentation xml:lang="sv">Andelsklass i en investeringsfond (målfond); detaljer i AssetDetails/ShareClass</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="WA">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Warrant; details in AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="de">Optionsschein; Details in AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="fr">Bon de souscription (warrant); détails dans AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="nl">Warrant; details in AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="es">Warrant; detalles en AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="it">Warrant; dettagli in AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="cs">Warrant (opční list); podrobnosti v AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="hu">Warrant; részletek: AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="da">Warrant; detaljer i AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="pl">Warrant; szczegóły w AssetDetails/Warrant</xs:documentation>
+					<xs:documentation xml:lang="sv">Warrant; detaljer i AssetDetails/Warrant</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CE">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Certificate; details in AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="de">Zertifikat; Details in AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="fr">Certificat; détails dans AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="nl">Certificaat; details in AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="es">Certificado; detalles en AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="it">Certificato; dettagli in AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="cs">Certifikát; podrobnosti v AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="hu">Certifikát; részletek: AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="da">Certifikat; detaljer i AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="pl">Certyfikat; szczegóły w AssetDetails/Certificate</xs:documentation>
+					<xs:documentation xml:lang="sv">Certifikat; detaljer i AssetDetails/Certificate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OP">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Option; details in AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="de">Option; Details in AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="fr">Option; détails dans AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="nl">Optie; details in AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="es">Opción; detalles en AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="it">Opzione; dettagli in AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="cs">Opce; podrobnosti v AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="hu">Opció; részletek: AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="da">Option; detaljer i AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="pl">Opcja; szczegóły w AssetDetails/Option</xs:documentation>
+					<xs:documentation xml:lang="sv">Option; detaljer i AssetDetails/Option</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FU">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Future; details in AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="de">Future (Terminkontrakt); Details in AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="fr">Contrat à terme (future); détails dans AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="nl">Future; details in AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="es">Futuro; detalles en AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="it">Future; dettagli in AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="cs">Futures kontrakt; podrobnosti v AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="hu">Határidős ügylet (future); részletek: AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="da">Future; detaljer i AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="pl">Kontrakt futures; szczegóły w AssetDetails/Future</xs:documentation>
+					<xs:documentation xml:lang="sv">Terminskontrakt (future); detaljer i AssetDetails/Future</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FX">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">FX forward (currency forward); details in AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="de">Devisentermingeschäft; Details in AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="fr">Contrat de change à terme; détails dans AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="nl">Valutatermijncontract; details in AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="es">Contrato a plazo de divisas; detalles en AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="it">Contratto a termine su valute; dettagli in AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="cs">Měnový forward; podrobnosti v AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="hu">Devizaforward; részletek: AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="da">Valutaterminsforretning; detaljer i AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="pl">Walutowy kontrakt terminowy (forward); szczegóły w AssetDetails/FXForward</xs:documentation>
+					<xs:documentation xml:lang="sv">Valutaterminskontrakt; detaljer i AssetDetails/FXForward</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="SW">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Swap; details in AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="de">Swap; Details in AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="fr">Swap; détails dans AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="nl">Swap; details in AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="es">Swap; detalles en AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="it">Swap; dettagli in AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="cs">Swap; podrobnosti v AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="hu">Swap; részletek: AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="da">Swap; detaljer i AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="pl">Swap; szczegóły w AssetDetails/Swap</xs:documentation>
+					<xs:documentation xml:lang="sv">Swap; detaljer i AssetDetails/Swap</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RP">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Repo (repurchase agreement); details in AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="de">Pensionsgeschäft (Repo); Details in AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="fr">Opération de pension (repo); détails dans AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="nl">Repo (retrocessieovereenkomst); details in AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="es">Repo (pacto de recompra); detalles en AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="it">Pronti contro termine (repo); dettagli in AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="cs">Repo obchod; podrobnosti v AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="hu">Repó (visszavásárlási megállapodás); részletek: AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="da">Genkøbsforretning (repo); detaljer i AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="pl">Transakcja repo; szczegóły w AssetDetails/Repo</xs:documentation>
+					<xs:documentation xml:lang="sv">Repa (återköpsavtal); detaljer i AssetDetails/Repo</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FT">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Fixed-term deposit; details in AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="de">Festgeld; Details in AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="fr">Dépôt à terme; détails dans AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="nl">Termijndeposito; details in AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="es">Depósito a plazo; detalles en AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="it">Deposito a termine; dettagli in AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="cs">Termínovaný vklad; podrobnosti v AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="hu">Lekötött betét; részletek: AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="da">Tidsindskud; detaljer i AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="pl">Lokata terminowa; szczegóły w AssetDetails/FixedTimeDeposit</xs:documentation>
+					<xs:documentation xml:lang="sv">Tidsbunden insättning; detaljer i AssetDetails/FixedTimeDeposit</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CM">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Call money (deposit repayable at call); details in AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="de">Tagesgeld (Callgeld); Details in AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="fr">Dépôt au jour le jour (call money); détails dans AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="nl">Callgeld (direct opvraagbaar deposito); details in AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="es">Depósito a la vista (call money); detalles en AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="it">Deposito a vista (call money); dettagli in AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="cs">Vklad splatný na požádání (call money); podrobnosti v AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="hu">Látra szóló betét (call money); részletek: AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="da">Anfordringsindskud (call money); detaljer i AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="pl">Depozyt płatny na żądanie (call money); szczegóły w AssetDetails/CallMoney</xs:documentation>
+					<xs:documentation xml:lang="sv">Dagslån (call money); detaljer i AssetDetails/CallMoney</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="AC">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Account: a bank account of the fund, e.g. cash at the depositary; details in AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="de">Konto: Bankkonto des Fonds, z. B. Guthaben bei der Verwahrstelle; Details in AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="fr">Compte : compte bancaire du fonds, p. ex. liquidités auprès du dépositaire; détails dans AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="nl">Rekening: bankrekening van het fonds, bijv. tegoed bij de bewaarder; details in AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="es">Cuenta: cuenta bancaria del fondo, p. ej. efectivo en el depositario; detalles en AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="it">Conto: conto bancario del fondo, ad es. liquidità presso il depositario; dettagli in AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="cs">Účet: bankovní účet fondu, např. hotovost u depozitáře; podrobnosti v AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="hu">Számla: az alap bankszámlája, pl. a letétkezelőnél tartott készpénz; részletek: AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="da">Konto: fondens bankkonto, f.eks. likvide midler hos depositaren; detaljer i AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="pl">Rachunek: rachunek bankowy funduszu, np. środki u depozytariusza; szczegóły w AssetDetails/Account</xs:documentation>
+					<xs:documentation xml:lang="sv">Konto: fondens bankkonto, t.ex. likvida medel hos förvaringsinstitutet; detaljer i AssetDetails/Account</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="FE">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Fee; details in AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="de">Gebühr; Details in AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="fr">Frais; détails dans AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="nl">Vergoeding; details in AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="es">Comisión; detalles en AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="it">Commissione; dettagli in AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="cs">Poplatek; podrobnosti v AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="hu">Díj; részletek: AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="da">Gebyr; detaljer i AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="pl">Opłata; szczegóły w AssetDetails/Fee</xs:documentation>
+					<xs:documentation xml:lang="sv">Avgift; detaljer i AssetDetails/Fee</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RE">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Real estate; details in AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="de">Immobilie; Details in AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="fr">Bien immobilier; détails dans AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="nl">Vastgoed; details in AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="es">Inmueble; detalles en AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="it">Immobile; dettagli in AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="cs">Nemovitost; podrobnosti v AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="hu">Ingatlan; részletek: AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="da">Fast ejendom; detaljer i AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="pl">Nieruchomość; szczegóły w AssetDetails/RealEstate</xs:documentation>
+					<xs:documentation xml:lang="sv">Fastighet; detaljer i AssetDetails/RealEstate</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RT">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Real estate investment trust (REIT); details in AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="de">Immobilien-Investmentgesellschaft (REIT); Details in AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="fr">Société d'investissement immobilier cotée (REIT); détails dans AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="nl">Vastgoedbeleggingsinstelling (REIT); details in AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="es">Sociedad de inversión inmobiliaria (REIT); detalles en AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="it">Società di investimento immobiliare (REIT); dettagli in AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="cs">Realitní investiční společnost (REIT); podrobnosti v AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="hu">Ingatlanbefektetési társaság (REIT); részletek: AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="da">Ejendomsinvesteringsselskab (REIT); detaljer i AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="pl">Spółka inwestująca w nieruchomości (REIT); szczegóły w AssetDetails/REIT</xs:documentation>
+					<xs:documentation xml:lang="sv">Fastighetsinvesteringsbolag (REIT); detaljer i AssetDetails/REIT</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LO">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Loan; details in AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="de">Darlehen; Details in AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="fr">Prêt; détails dans AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="nl">Lening; details in AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="es">Préstamo; detalles en AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="it">Prestito; dettagli in AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="cs">Úvěr; podrobnosti v AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="hu">Hitel; részletek: AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="da">Lån; detaljer i AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="pl">Pożyczka; szczegóły w AssetDetails/Loan</xs:documentation>
+					<xs:documentation xml:lang="sv">Lån; detaljer i AssetDetails/Loan</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="RI">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Subscription right; details in AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="de">Bezugsrecht; Details in AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="fr">Droit de souscription; détails dans AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="nl">Claimrecht (voorkeursrecht); details in AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="es">Derecho de suscripción; detalles en AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="it">Diritto di opzione; dettagli in AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="cs">Přednostní upisovací právo; podrobnosti v AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="hu">Jegyzési jog; részletek: AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="da">Tegningsret; detaljer i AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="pl">Prawo poboru; szczegóły w AssetDetails/Right</xs:documentation>
+					<xs:documentation xml:lang="sv">Teckningsrätt; detaljer i AssetDetails/Right</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CO">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Commodity; details in AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="de">Rohstoff; Details in AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="fr">Matière première; détails dans AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="nl">Grondstof; details in AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="es">Materia prima; detalles en AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="it">Materia prima; dettagli in AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="cs">Komodita; podrobnosti v AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="hu">Nyersanyag; részletek: AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="da">Råvare; detaljer i AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="pl">Towar; szczegóły w AssetDetails/Commodity</xs:documentation>
+					<xs:documentation xml:lang="sv">Råvara; detaljer i AssetDetails/Commodity</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PE">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Private equity (holding in an unlisted company); details in AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="de">Private Equity (Beteiligung an einem nicht börsennotierten Unternehmen); Details in AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="fr">Capital-investissement (participation dans une société non cotée); détails dans AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="nl">Private equity (deelneming in een niet-beursgenoteerde onderneming); details in AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="es">Capital privado (participación en una empresa no cotizada); detalles en AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="it">Private equity (partecipazione in una società non quotata); dettagli in AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="cs">Private equity (podíl v nekótované společnosti); podrobnosti v AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="hu">Magántőke (részesedés tőzsdén nem jegyzett társaságban); részletek: AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="da">Private equity (kapitalandel i et unoteret selskab); detaljer i AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="pl">Private equity (udziały w spółce nienotowanej); szczegóły w AssetDetails/PrivateEquity</xs:documentation>
+					<xs:documentation xml:lang="sv">Private equity (innehav i ett onoterat bolag); detaljer i AssetDetails/PrivateEquity</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CP">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Commercial paper (short-term money-market paper); details in AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="de">Commercial Paper (kurzfristiges Geldmarktpapier); Details in AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="fr">Billet de trésorerie (commercial paper); détails dans AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="nl">Commercial paper (kortlopend geldmarktpapier); details in AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="es">Pagaré de empresa (commercial paper); detalles en AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="it">Commercial paper (titolo a breve termine del mercato monetario); dettagli in AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="cs">Komerční papír (krátkodobý cenný papír peněžního trhu); podrobnosti v AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="hu">Kereskedelmi papír (rövid lejáratú pénzpiaci értékpapír); részletek: AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="da">Commercial paper (kortfristet pengemarkedspapir); detaljer i AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="pl">Papier komercyjny (krótkoterminowy instrument rynku pieniężnego); szczegóły w AssetDetails/CommercialPaper</xs:documentation>
+					<xs:documentation xml:lang="sv">Företagscertifikat (commercial paper); detaljer i AssetDetails/CommercialPaper</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="IX">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Index, e.g. as an underlying or a reference rate; details in AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="de">Index, z. B. als Basiswert oder Referenzzinssatz; Details in AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="fr">Indice, p. ex. comme sous-jacent ou taux de référence; détails dans AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="nl">Index, bijv. als onderliggende waarde of referentierente; details in AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="es">Índice, p. ej. como subyacente o tipo de referencia; detalles en AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="it">Indice, ad es. come sottostante o tasso di riferimento; dettagli in AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="cs">Index, např. jako podkladové aktivum nebo referenční sazba; podrobnosti v AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="hu">Index, pl. mögöttes termékként vagy referencia-kamatlábként; részletek: AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="da">Indeks, f.eks. som underliggende eller referencerente; detaljer i AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="pl">Indeks, np. jako instrument bazowy lub stopa referencyjna; szczegóły w AssetDetails/Index</xs:documentation>
+					<xs:documentation xml:lang="sv">Index, t.ex. som underliggande eller referensränta; detaljer i AssetDetails/Index</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CR">
+				<xs:annotation>
+					<xs:documentation xml:lang="en">Crypto-asset; details in AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="de">Kryptowert; Details in AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="fr">Crypto-actif; détails dans AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="nl">Crypto-activum; details in AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="es">Criptoactivo; detalles en AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="it">Cripto-attività; dettagli in AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="cs">Kryptoaktivum; podrobnosti v AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="hu">Kriptoeszköz; részletek: AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="da">Kryptoaktiv; detaljer i AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="pl">Kryptoaktywo; szczegóły w AssetDetails/Crypto</xs:documentation>
+					<xs:documentation xml:lang="sv">Kryptotillgång; detaljer i AssetDetails/Crypto</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:complexType name="BondType">

@@ -142,6 +142,8 @@ EMT V4.2 and V4.3 (`FundsXML4_RegulatoryReporting_EMT.xsd`):
 
 - EMT V4.2 and V4.3, `AdditionalInformationUK2/OtherSpecificInvestmentNeed` renamed to `ProducesClientFacingDisclosuresUK`: the element carries datapoint 10060 (client-facing disclosures produced: `Y`, `I`, `N`), not the specific investment need, which is now `TargetMarket/ClientObjectives/OtherSpecificInvestmentNeed` (05115). The old name remains valid as a deprecated alternative in an `xs:choice`, so existing documents stay valid; one of the two names may be used, not both. It will be removed in a future version
 
+- `AssetTypeType` (`FundsXML4_AssetMasterData.xsd`): each of the 23 codes of `Asset/AssetType` (`EQ`, `BO`, … `AC`, … `CR`) now has its own documentation in all eleven languages, naming the `AssetDetails` child that carries its details (e.g. `AC` = account of the fund, `AssetDetails/Account`). The codes themselves are unchanged; tools that read the schema (code lists, editors, AI tools) now show the meaning of each code instead of the bare code.
+
 - Exchange fields use `MICCodeType` (ISO 10383), which now also checks the form of the code: four upper-case letters or digits (`[A-Z0-9]{4}`, e.g. `XETR`, `XNYS`). Valid MICs stay valid; values that are not MICs are now reported:
   - `MICCodeType` (`FundsXML4_Core.xsd`): pattern added to the length restriction. This affects all elements of the type: `AssetDetails/*/StockMarket`, `Transaction/Exchange` and the EMIR `ExecutionVenue`
   - `AssetDetails/Commodity/StockMarket` (`FundsXML4_AssetMasterData.xsd`): type changed from `xs:string` to `MICCodeType`, like `StockMarket` of the other asset types

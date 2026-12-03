@@ -69,8 +69,11 @@ Specialized modules for Austria (OeNB, PKG) and Germany (BVI, real estate report
 
 | File | Purpose |
 |------|---------|
-| `FundsXML4.xsd` | **Production** — Flattened schema (2.5 MB) for validation |
+| `FundsXML4.xsd` | **Production** — Flattened schema for validation, generated from `include_files/` |
 | `include_files/FundsXML4.xsd` | **Development** — Modular schema with includes |
+
+Changes are made in the modules under `include_files/`; `python3 scripts/flatten_schema.py` (needs `lxml`) then
+regenerates the flattened `FundsXML4.xsd`.
 
 ### Basic Structure
 
